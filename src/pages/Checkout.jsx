@@ -14,10 +14,12 @@ import { productImage } from '../lib/images';
 const SHIPPING = [
   ['STANDARD', 'Standard delivery', '3–5 working days after production'],
 ];
+const UK_NAMES = /^(u\.?k\.?|gb|united kingdom|great britain|england|scotland|wales|northern ireland)$/i;
+
 
 function getDeliveryEstimate(address) {
   const country = (address?.country || '').toLowerCase().trim();
-  const isUK = !country || ['uk', 'united kingdom', 'great britain', 'england', 'scotland', 'wales', 'northern ireland'].includes(country);
+  const isUK = !country || UK_NAMES.test(country);
   
   // Handcrafted production: 1–2 business days
   // Standard transit: 3–5 working days (domestic) or 6–10 working days (international)

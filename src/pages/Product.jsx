@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Heart, Truck, Gift, Upload, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
-import { money, date as fmtDate } from '../lib/format';
+import { money, date as fmtDate, currencyCode } from '../lib/format';
 import { getProductFallback, productImage, productImages } from '../lib/images';
 import ProductCard from '../components/ProductCard';
 import { QtyStepper } from '../components/CartDrawer';
@@ -32,7 +32,7 @@ export default function Product() {
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.shortDescription,
     image: productImages(p.slug).map((u) => new URL(u, window.location.origin).href),
-    offers: { '@type': 'Offer', price: p.price, availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' },
+    offers: { '@type': 'Offer', price: p.price, priceCurrency: currencyCode(), availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' },
     ...(p.reviewCount > 0 ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: p.averageRating, reviewCount: p.reviewCount } } : {}),
   };
 
