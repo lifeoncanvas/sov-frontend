@@ -33,8 +33,8 @@ const UNREACHABLE = 'Our shop server isn\'t reachable right now. You can keep br
 const OFFLINE_TIMEOUT_MS = 8000;
 
 export async function api(path, options = {}) {
-  const { method = 'GET', signal } = options;
-  if (method !== 'GET' || !isCatalogRequest(path)) return request(path, options);
+  const { method = 'GET', signal, offline = true } = options;
+  if (method !== 'GET' || !offline || !isCatalogRequest(path)) return request(path, options);
 
   // Give up on a hanging server after a few seconds (or when the caller cancels).
   const timeout = new AbortController();
@@ -44,9 +44,10 @@ export async function api(path, options = {}) {
   try {
     const data = await request(path, { ...options, signal: timeout.signal });
     if (looksLikeShopData(path, data)) return data;
-  } catch (e) {
+  }  catch (e) {
     if (signal?.aborted) throw e;
-    // A real "not found" from this shop's API is the same answer the offline copy gives, so fall through.
+    // A real answer from this API (404, 429...) is final; only fall back when the server is unreachable or broken.
+    if (e.status >= 400 && e.status < 500) throw e;
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener('abort', onAbort);
@@ -58,7 +59,7 @@ export async function api(path, options = {}) {
   }
 }
 
-async function request(path, { method = 'GET', body, form, signal } = {}) {
+async function request(path, { method = 'GET', body, form, signal, fresh } = {}) {
   const headers = {};
   const auth = tokens.auth();
   if (auth) headers.Authorization = `Bearer ${auth}`;
@@ -68,8 +69,8 @@ async function request(path, { method = 'GET', body, form, signal } = {}) {
 
   let res;
   try {
-    res = await fetch(BASE + path, {
-      method, headers, signal,
+      res = await fetch(BASE + path, {
+      method, headers, signal, cache: fresh ? 'no-store' : 'default',
       body: form ? form : body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch (e) {
@@ -79,12 +80,7 @@ async function request(path, { method = 'GET', body, form, signal } = {}) {
   const text = await res.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = null; }
-  if (!res.ok) {
-    if (res.status === 401 && auth) tokens.setAuth(null);
-    // A 5xx without this API's JSON body comes from the web server or proxy: the shop server itself is down.
-    if (res.status >= 500 && !data?.message) throw new ApiError(UNREACHABLE, res.status);
-    throw new ApiError(data?.message || 'Something went wrong. Please try again.', res.status, data?.fields, data?.code);
-  }
+  if (res.status === 401 && auth) { tokens.setAuth(null); window.dispatchEvent(new Event('licht:signed-out')); }
   return data;
 }
 
