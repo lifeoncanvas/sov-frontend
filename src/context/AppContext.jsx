@@ -49,12 +49,18 @@ export function AppProvider({ children }) {
         try {
           setUser(await api('/api/auth/me'));
           loadWishlist();
-        } catch { tokens.setAuth(null); }
+          } catch (e) { if (e.status === 401) tokens.setAuth(null); }
       }
       setAuthReady(true);
       refreshCart();
     })();
   }, [refreshCart, loadWishlist]);
+
+  useEffect(() => {
+    const out = () => setUser(null);
+    window.addEventListener('licht:signed-out', out);
+    return () => window.removeEventListener('licht:signed-out', out);
+  }, []);
 
   const signIn = useCallback(async (auth) => {
     tokens.setAuth(auth.token);

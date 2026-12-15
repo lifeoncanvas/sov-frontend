@@ -86,11 +86,17 @@ function OrderDetail() {
   if (error) return <Notice tone="error">{error}</Notice>;
   if (!o) return <Spinner />;
   const save = async () => {
-    if (form.status === 'CANCELLED' && o.status !== 'CANCELLED' && !window.confirm('Cancel this order? Stock will be returned to inventory.')) return;
+    const baseline = { status: o.status, paymentStatus: o.paymentStatus, carrier: o.carrier || '',
+      trackingNumber: o.trackingNumber || '', adminNotes: o.adminNotes || '' };
+    const patch = Object.fromEntries(Object.entries(form).filter(([k, v]) => v !== baseline[k]));
+    if (!Object.keys(patch).length) { notify('Nothing to save.'); return; }
+    if (patch.status === 'CANCELLED' && !window.confirm('Cancel this order? Stock will be returned to inventory.')) return;
     setBusy(true);
     try {
-      const d = await api(`/api/admin/orders/${id}`, { method: 'PATCH', body: form });
-      setO(d); notify('Order updated. The customer is emailed when the status changes.');
+      const d = await api(`/api/admin/orders/${id}`, { method: 'PATCH', body: patch });
+      setO(d);
+      setForm({ status: d.status, paymentStatus: d.paymentStatus, carrier: d.carrier || '', trackingNumber: d.trackingNumber || '', adminNotes: d.adminNotes || '' });
+      notify('Order updated. The customer is emailed when the status changes.');
     } catch (e) { notify(e.message, 'error'); } finally { setBusy(false); }
   };
   const paypalCapture = o.payments.find((p) => p.provider === 'paypal' && p.captureReference);

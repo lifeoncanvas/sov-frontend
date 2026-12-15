@@ -77,7 +77,13 @@ export function ContentEditor() {
   const [rawText, setRawText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [loaded, setLoaded] = useState(false);
 
+  useEffect(() => {
+    api('/api/content', { offline: false, fresh: true })
+      .then((c) => { setContent(c || {}); setLoaded(true); })
+      .catch((e) => setError(`Could not load the live content (${e.message}). Publishing is disabled until it loads.`));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const base = content[key] ?? (key.startsWith('policy') ? { body: '' } : {});
     setDraft(base); setRawText(JSON.stringify(base, null, 2)); setError('');
@@ -100,7 +106,7 @@ export function ContentEditor() {
     <>
       <AdminTitle title="Site content">
         <button className="btn-outline !min-h-[40px]" onClick={() => { setRaw(!raw); setRawText(JSON.stringify(draft, null, 2)); }}>{raw ? 'Form view' : 'JSON view'}</button>
-        <button className="btn-dark !min-h-[40px]" onClick={save} disabled={busy}>{busy ? <Spinner /> : 'Publish'}</button>
+        <button className="btn-dark !min-h-[40px]" onClick={save} disabled={busy || !loaded}>{busy ? <Spinner /> : 'Publish'}</button>
       </AdminTitle>
       <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
         <nav className="flex flex-col border border-espresso/10 bg-ivory">

@@ -123,7 +123,7 @@ export default function Checkout() {
       await finish(await api('/api/checkout', { method: 'POST', body: checkoutBody() }));
     } catch (e) {
       setSubmitError(e.message);
-      if (e.fields) setErrors(e.fields);
+      if (e.fields && Object.keys(e.fields).length) { setErrors(e.fields); setStep(1); };
       setCaptchaReset((n) => n + 1);
     } finally { setBusy(false); }
   };
