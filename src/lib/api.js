@@ -2,7 +2,7 @@
 // to the offline copy in src/data/catalog.json when the server can't answer (see lib/offline.js).
 import { isCatalogRequest, looksLikeShopData, offlineAnswer } from './offline';
 
-const BASE = import.meta.env.VITE_API_URL || '';
+const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 const TOKEN_KEY = 'licht.token';
 const CART_KEY = 'licht.cart';
 
@@ -41,10 +41,11 @@ export async function api(path, options = {}) {
   const timer = setTimeout(() => timeout.abort(), OFFLINE_TIMEOUT_MS);
   const onAbort = () => timeout.abort();
   signal?.addEventListener('abort', onAbort);
+  if (signal?.aborted) timeout.abort();
   try {
     const data = await request(path, { ...options, signal: timeout.signal });
     if (looksLikeShopData(path, data)) return data;
-  }  catch (e) {
+  } catch (e) {
     if (signal?.aborted) throw e;
     // A real answer from this API (404, 429...) is final; only fall back when the server is unreachable or broken.
     if (e.status >= 400 && e.status < 500) throw e;
@@ -69,7 +70,7 @@ async function request(path, { method = 'GET', body, form, signal, fresh } = {})
 
   let res;
   try {
-      res = await fetch(BASE + path, {
+    res = await fetch(BASE + path, {
       method, headers, signal, cache: fresh ? 'no-store' : 'default',
       body: form ? form : body !== undefined ? JSON.stringify(body) : undefined,
     });
@@ -80,7 +81,12 @@ async function request(path, { method = 'GET', body, form, signal, fresh } = {})
   const text = await res.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = null; }
-  if (res.status === 401 && auth) { tokens.setAuth(null); window.dispatchEvent(new Event('licht:signed-out')); }
+  if (!res.ok) {
+    if (res.status === 401 && auth) { tokens.setAuth(null); window.dispatchEvent(new Event('licht:signed-out')); }
+    // A 5xx without this API's JSON body comes from the web server or proxy: the shop server itself is down.
+    if (res.status >= 500 && !data?.message) throw new ApiError(UNREACHABLE, res.status);
+    throw new ApiError(data?.message || 'Something went wrong. Please try again.', res.status, data?.fields, data?.code);
+  }
   return data;
 }
 

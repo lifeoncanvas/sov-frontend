@@ -4,8 +4,8 @@ import { useApp } from '../../context/AppContext';
 import { api, qs } from '../../lib/api';
 import { date, money, titleCase } from '../../lib/format';
 import { PersonalisationList } from '../../components/CartDrawer';
-import { Field, Notice, Spinner } from '../../components/ui';
-import { productImage } from '../../lib/images';
+import { Field, Img, Notice, Spinner } from '../../components/ui';
+import { getProductFallback, resolveProductImage } from '../../lib/images';
 import { AdminTitle, Pager, Panel, StatusPill, Table } from './Admin';
 
 const ORDER_STATUSES = ['PENDING', 'CONFIRMED', 'IN_PRODUCTION', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
@@ -121,7 +121,7 @@ function OrderDetail() {
             <ul className="divide-y divide-espresso/5">
               {o.items.map((i, n) => (
                 <li key={n} className="flex gap-4 p-5">
-                  {<img src={productImage(i.productName)} alt="" className="h-20 w-16 object-cover" />}
+                  <Img src={resolveProductImage(i.imageUrl, i.productSlug || i.slug || i.productName)} fallback={getProductFallback(i.productSlug || i.slug || i.productName)} alt="" className="h-20 w-16 shrink-0" />
                   <div className="flex-1">
                     <div className="flex justify-between gap-3 text-sm"><span className="font-medium">{i.productName}</span><span className="tabular-nums">{i.quantity} × {money(i.unitPrice)} = {money(i.lineTotal)}</span></div>
                     {i.personalisation

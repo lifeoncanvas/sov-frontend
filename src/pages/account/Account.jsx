@@ -7,7 +7,7 @@ import ProductCard from '../../components/ProductCard';
 import { OrderSummary } from '../OrderConfirmation';
 import { OrderProgress } from '../TrackOrder';
 import { EmptyState, ErrorState, Field, Img, Notice, PageLoader, Seo, Spinner } from '../../components/ui';
-import { productImage } from '../../lib/images';
+import { getProductFallback, resolveProductImage } from '../../lib/images';
 
 const TABS = [['', 'Overview'], ['orders', 'Orders'], ['wishlist', 'Wishlist'], ['addresses', 'Addresses'], ['profile', 'Profile & security']];
 
@@ -88,7 +88,7 @@ function Overview() {
               </div>
               {latest.items?.[0] && (
                 <div className="h-16 w-14 shrink-0 overflow-hidden border border-espresso/10 bg-ivory">
-                  <Img src={productImage(latest.items[0].productName)} alt={latest.items[0].productName} className="h-full w-full" imgClassName="object-cover" />
+                  <Img src={resolveProductImage(latest.items[0].imageUrl, latest.items[0].productSlug || latest.items[0].slug || latest.items[0].productName)} fallback={getProductFallback(latest.items[0].productSlug || latest.items[0].slug || latest.items[0].productName)} alt={latest.items[0].productName} className="h-full w-full" imgClassName="object-cover" />
                 </div>
               )}
             </div>
@@ -96,7 +96,7 @@ function Overview() {
               <div className="mt-3 flex gap-2">
                 {latest.items.slice(1, 4).map((item, i) => (
                   <div key={i} className="h-12 w-10 shrink-0 overflow-hidden border border-espresso/10 bg-ivory">
-                    <Img src={productImage(item.productName)} alt={item.productName} className="h-full w-full" imgClassName="object-cover" />
+                    <Img src={resolveProductImage(item.imageUrl, item.productSlug || item.slug || item.productName)} fallback={getProductFallback(item.productSlug || item.slug || item.productName)} alt={item.productName} className="h-full w-full" imgClassName="object-cover" />
                   </div>
                 ))}
                 {latest.items.length > 4 && (
@@ -132,7 +132,7 @@ function Orders() {
           <Link to={`/account/orders/${o.orderNumber}`} className="grid gap-3 py-5 text-sm transition hover:bg-champagne/30 sm:grid-cols-[auto_1fr_1fr_1fr_auto] sm:items-center sm:px-3">
             {o.items?.[0] ? (
               <div className="h-12 w-10 shrink-0 overflow-hidden border border-espresso/15 bg-ivory">
-                <Img src={productImage(o.items[0].productName)} alt={o.items[0].productName} className="h-full w-full" imgClassName="object-cover" />
+                <Img src={resolveProductImage(o.items[0].imageUrl, o.items[0].productSlug || o.items[0].slug || o.items[0].productName)} fallback={getProductFallback(o.items[0].productSlug || o.items[0].slug || o.items[0].productName)} alt={o.items[0].productName} className="h-full w-full" imgClassName="object-cover" />
               </div>
             ) : <div className="h-12 w-10 shrink-0 border border-espresso/10 bg-champagne/20" />}
             <span className="font-display text-lg">{o.orderNumber}</span>

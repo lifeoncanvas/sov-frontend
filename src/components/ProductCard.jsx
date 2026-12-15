@@ -4,7 +4,7 @@ import { Eye, Heart, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
 import { money } from '../lib/format';
-import { getProductFallback, resolveProductImage } from '../lib/images';
+import { getProductFallback, isCustomImageUrl, resolveProductImage } from '../lib/images';
 import { Img, Spinner } from './ui';
 
 export default function ProductCard({ product, eager }) {
@@ -88,26 +88,29 @@ function QuickView({ slug, onClose }) {
         <button onClick={onClose} className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-ivory/80" aria-label="Close"><X size={18} /></button>
         {!p && !error && <div className="col-span-2 flex h-80 items-center justify-center"><Spinner /></div>}
         {error && <p className="col-span-2 p-10 text-center">{error}</p>}
-        {p && (
-          <>
-            <Img src={resolveProductImage(p.images[0]?.url, p.slug)} fallback={getProductFallback(p.slug)} alt={p.images[0]?.altText || p.name} className="aspect-[4/5] sm:aspect-auto sm:h-full" />
-            <div className="flex flex-col gap-4 p-7 sm:p-10">
-              <span className="eyebrow">{p.categories[0]?.name}</span>
-              <h3 className="display-md">{p.name}</h3>
-              <p className="text-lg tabular-nums">{money(p.price)}</p>
-              <p className="lede">{p.shortDescription}</p>
-              <p className={`text-xs uppercase tracking-wide2 ${p.inStock ? 'text-emerald-900' : 'text-red-900'}`}>{p.inStock ? 'In stock' : 'Currently sold out'}</p>
-              <div className="mt-auto grid gap-2 pt-4">
-                {p.personalisation?.enabled ? (
-                  <Link to={`/product/${p.slug}`} onClick={onClose} className="btn-dark">Personalise this piece</Link>
-                ) : (
-                  <button onClick={add} disabled={busy || !p.inStock} className="btn-dark">{busy ? <Spinner /> : 'Add to Bag'}</button>
-                )}
-                <Link to={`/product/${p.slug}`} onClick={onClose} className="btn-outline">View full details</Link>
+        {p && (() => {
+          const primaryImage = p.images?.find((img) => isCustomImageUrl(img?.url)) || p.images?.[0];
+          return (
+            <>
+              <Img src={resolveProductImage(primaryImage?.url, p.slug)} fallback={getProductFallback(p.slug)} alt={primaryImage?.altText || p.name} className="aspect-[4/5] sm:aspect-auto sm:h-full" />
+              <div className="flex flex-col gap-4 p-7 sm:p-10">
+                <span className="eyebrow">{p.categories?.[0]?.name}</span>
+                <h3 className="display-md">{p.name}</h3>
+                <p className="text-lg tabular-nums">{money(p.price)}</p>
+                <p className="lede">{p.shortDescription}</p>
+                <p className={`text-xs uppercase tracking-wide2 ${p.inStock ? 'text-emerald-900' : 'text-red-900'}`}>{p.inStock ? 'In stock' : 'Currently sold out'}</p>
+                <div className="mt-auto grid gap-2 pt-4">
+                  {p.personalisation?.enabled ? (
+                    <Link to={`/product/${p.slug}`} onClick={onClose} className="btn-dark">Personalise this piece</Link>
+                  ) : (
+                    <button onClick={add} disabled={busy || !p.inStock} className="btn-dark">{busy ? <Spinner /> : 'Add to Bag'}</button>
+                  )}
+                  <Link to={`/product/${p.slug}`} onClick={onClose} className="btn-outline">View full details</Link>
+                </div>
               </div>
-            </div>
-          </>
-        )}
+            </>
+          );
+        })()}
       </div>
     </div>
   );

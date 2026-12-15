@@ -4,7 +4,7 @@ import { Minus, Plus, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
 import { money, PERSONALISATION_LABELS } from '../lib/format';
-import { getProductFallback, resolveProductImage } from '../lib/images';
+import { getProductFallback, normalizeImageUrl, resolveProductImage } from '../lib/images';
 import { Img, Ornament } from './ui';
 
 export function PersonalisationList({ data, className = '' }) {
@@ -15,7 +15,7 @@ export function PersonalisationList({ data, className = '' }) {
         <div key={k} className="flex gap-1.5">
           <dt className="shrink-0">{PERSONALISATION_LABELS[k] || k}:</dt>
           <dd className="truncate text-espresso-soft">
-            {k === 'logoUrl' ? <a href={v} target="_blank" rel="noreferrer" className="underline">View logo</a> : v}
+            {k === 'logoUrl' ? <a href={normalizeImageUrl(v)} target="_blank" rel="noreferrer" className="underline">View logo</a> : v}
           </dd>
         </div>
       ))}

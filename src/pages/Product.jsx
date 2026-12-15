@@ -4,7 +4,7 @@ import { Heart, Truck, Gift, Upload, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
 import { money, date as fmtDate, currencyCode } from '../lib/format';
-import { getProductFallback, productImage, productImages } from '../lib/images';
+import { getProductFallback, isCustomImageUrl, normalizeImageUrl, productImage, productImages } from '../lib/images';
 import ProductCard from '../components/ProductCard';
 import { QtyStepper } from '../components/CartDrawer';
 import { ErrorState, Field, Img, Notice, PageLoader, Seo, Spinner, Stars } from '../components/ui';
@@ -29,16 +29,23 @@ export default function Product() {
   }
   if (!p) return <PageLoader />;
 
+  const customImages = (p.images || []).filter((img) => isCustomImageUrl(img?.url)).map((img) => normalizeImageUrl(img.url));
+  const toAbsoluteUrl = (u) => {
+    try { return new URL(u, window.location.origin).href; } catch { return u; }
+  };
+  const seoImages = (customImages.length > 0 ? customImages : productImages(p.slug)).map(toAbsoluteUrl);
+  const seoMainImage = customImages[0] || productImage(p.slug);
+
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.shortDescription,
-    image: productImages(p.slug).map((u) => new URL(u, window.location.origin).href),
+    image: seoImages,
     offers: { '@type': 'Offer', price: p.price, priceCurrency: currencyCode(), availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' },
     ...(p.reviewCount > 0 ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: p.averageRating, reviewCount: p.reviewCount } } : {}),
   };
 
   return (
     <>
-      <Seo title={p.name} description={p.shortDescription} image={productImage(p.slug)} type="product" jsonLd={jsonLd} />
+      <Seo title={p.name} description={p.shortDescription} image={seoMainImage} type="product" jsonLd={jsonLd} />
       <div className="container-site pt-8">
         <nav className="text-[10.5px] uppercase tracking-wide2 text-espresso-muted" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-espresso">Home</Link><span className="mx-2">/</span>
@@ -47,7 +54,7 @@ export default function Product() {
         </nav>
       </div>
       <section className="container-site grid gap-10 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-12">
-        <Gallery images={p.images} name={p.name} slug={p.slug} />
+        <Gallery key={p.slug} images={p.images} name={p.name} slug={p.slug} />
         <div className="lg:sticky lg:top-36 lg:self-start">
           <Purchase p={p} />
         </div>
@@ -73,8 +80,13 @@ export default function Product() {
 function Gallery({ images, name, slug }) {
   const [active, setActive] = useState(0);
   const fallback = getProductFallback(slug);
-  // Pictures come from the frontend's own files (src/assets/products), not from the database.
-  const list = productImages(slug).map((url, i) => ({ url, altText: images[i]?.altText || name }));
+  const customImages = (images || [])
+    .filter((img) => isCustomImageUrl(img?.url))
+    .map((img) => ({ url: normalizeImageUrl(img.url), altText: img.altText || name }));
+  const list = customImages.length > 0
+    ? customImages
+    : productImages(slug).map((url, i) => ({ url, altText: images?.[i]?.altText || name }));
+  const current = list[active] || list[0];
   return (
     <div className="grid gap-3 sm:grid-cols-[72px_1fr]">
       <div className="order-2 flex gap-2 sm:order-1 sm:flex-col">
@@ -86,7 +98,7 @@ function Gallery({ images, name, slug }) {
         ))}
       </div>
       <div className="order-1 sm:order-2">
-        <Img key={active} src={list[active].url} fallback={fallback} alt={list[active].altText || name} eager className="aspect-[4/5] animate-fadeIn" />
+        <Img key={active} src={current.url} fallback={fallback} alt={current.altText || name} eager className="aspect-[4/5] animate-fadeIn" />
       </div>
     </div>
   );
@@ -188,7 +200,7 @@ function Purchase({ p }) {
                   <span>{values.logoUrl ? 'Logo uploaded — choose another to replace' : 'Upload a JPEG, PNG or WebP (max 8 MB)'}</span>
                   <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => uploadLogo(e.target.files?.[0])} />
                 </label>
-                {values.logoUrl && <img src={values.logoUrl} alt="Your uploaded logo" className="no-tone mt-3 h-16 w-auto border border-espresso/10 bg-linen p-2" />}
+                {values.logoUrl && <img src={normalizeImageUrl(values.logoUrl)} alt="Your uploaded logo" className="no-tone mt-3 h-16 w-auto border border-espresso/10 bg-linen p-2" />}
                 {errors.logoUrl && <span className="mt-1 block text-xs text-red-800">{errors.logoUrl}</span>}
               </div>
             )}

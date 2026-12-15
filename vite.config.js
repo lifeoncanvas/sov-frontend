@@ -39,7 +39,7 @@ function contentSecurityPolicy(env) {
     `script-src 'self' ${paypal} ${turnstile} ${ga}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
-    "img-src 'self' data: blob: https:",
+    `img-src 'self' ${api} data: blob: https:`.replace(/\s+/g, ' '),
     `connect-src 'self' ${api} ${paypal} https://*.google-analytics.com https://*.analytics.google.com ${ga}`.replace(/\s+/g, ' '),
     `frame-src ${paypal} ${turnstile}`,
     "object-src 'none'",

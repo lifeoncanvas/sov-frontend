@@ -4,8 +4,8 @@ import { Plus, Trash2, Upload, ArrowUp, ArrowDown } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api, qs } from '../../lib/api';
 import { money } from '../../lib/format';
-import { Field, Notice, Spinner } from '../../components/ui';
-import { productImage } from '../../lib/images';
+import { Field, Img, Notice, Spinner } from '../../components/ui';
+import { getProductFallback, normalizeImageUrl, resolveProductImage } from '../../lib/images';
 import { AdminTitle, Pager, Panel, Table } from './Admin';
 
 export default function Products() {
@@ -24,7 +24,7 @@ function ProductList() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   useEffect(() => {
-    const t = setTimeout(() => api(`/api/admin/products${qs({ q, page, size: 20 })}`).then(setData).catch((e) => setError(e.message)), 200);
+    const t = setTimeout(() => api(`/api/admin/products${qs({ q, page, size: 20 })}`, { fresh: true }).then(setData).catch((e) => setError(e.message)), 200);
     return () => clearTimeout(t);
   }, [q, page]);
   return (
@@ -39,7 +39,7 @@ function ProductList() {
           <Table head={['', 'Product', 'Price', 'Stock', 'Flags', '']} empty={data.content.length === 0 && 'No products found.'}>
             {data.content.map((p) => (
               <tr key={p.id} className="hover:bg-champagne/30">
-                <td className="w-16 px-4 py-2">{<img src={productImage(p.slug)} alt="" className="h-14 w-11 object-cover" />}</td>
+                <td className="w-16 px-4 py-2"><Img src={resolveProductImage(p.imageUrl, p.slug)} fallback={getProductFallback(p.slug)} alt="" className="h-14 w-11" /></td>
                 <td className="px-4 py-2"><Link to={`/admin/products/${p.id}`} className="font-medium hover:underline">{p.name}</Link><p className="text-xs text-espresso-muted">{p.categorySlugs.join(', ')}</p></td>
                 <td className="px-4 py-2 tabular-nums">{money(p.price)}</td>
                 <td className={`px-4 py-2 tabular-nums ${p.stock <= 5 ? 'text-red-800' : ''}`}>{p.stock}</td>
@@ -73,12 +73,13 @@ function ProductForm() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    api('/api/categories').then(setCats).catch(() => {});
+    api('/api/categories', { offline: false, fresh: true }).then(setCats).catch(() => {});
     if (id) {
-      api(`/api/admin/products/${id}`).then((d) => setP({
+      api(`/api/admin/products/${id}`, { fresh: true }).then((d) => setP({
         ...BLANK, ...d,
-        specifications: d.specifications.map((s) => (s.label ? `${s.label}: ${s.value}` : s.value)).join('\n'),
-        categoryIds: d.categories.map((c) => c.id),
+        specifications: (d.specifications || []).map((s) => (s.label ? `${s.label}: ${s.value}` : s.value)).join('\n'),
+        categoryIds: (d.categories || []).map((c) => c.id),
+        images: d.images || [],
         compareAtPrice: d.compareAtPrice ?? '',
         personalisation: d.personalisation || BLANK.personalisation,
       })).catch((e) => setError(e.message));
@@ -160,7 +161,7 @@ function ProductForm() {
               <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
                 {p.images.map((img, i) => (
                   <div key={img.url + i} className="group relative">
-                    <img src={img.url} alt="" className="aspect-[4/5] w-full object-cover" />
+                    <img src={normalizeImageUrl(img.url)} alt="" className="aspect-[4/5] w-full object-cover" />
                     {i === 0 && <span className="absolute left-1 top-1 bg-ivory px-1.5 text-[9px] uppercase">Main</span>}
                     <div className="absolute inset-x-1 bottom-1 flex justify-between opacity-0 transition group-hover:opacity-100">
                       <button type="button" onClick={() => moveImage(i, -1)} className="bg-ivory p-1" aria-label="Move left"><ArrowUp size={12} className="-rotate-90" /></button>

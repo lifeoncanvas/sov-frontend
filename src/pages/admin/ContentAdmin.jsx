@@ -3,8 +3,8 @@ import { Plus, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../lib/api';
 import { date, money } from '../../lib/format';
-import { Field, Notice, Spinner } from '../../components/ui';
-import { categoryImage } from '../../lib/images';
+import { Field, Img, Notice, Spinner } from '../../components/ui';
+import { getCategoryFallback, normalizeImageUrl, resolveCategoryImage } from '../../lib/images';
 import { AdminTitle, Panel, StatusPill, Table } from './Admin';
 
 /* ---------------- Site content (CMS) ---------------- */
@@ -44,7 +44,7 @@ function ValueEditor({ name, value, onChange }) {
                   </div>
                 ))}
               </div>
-              {Object.keys(item).includes('image') && item.image && <img src={item.image} alt="" className="mt-3 h-16 w-16 object-cover" />}
+              {Object.keys(item).includes('image') && item.image && <img src={normalizeImageUrl(item.image)} alt="" className="mt-3 h-16 w-16 object-cover" />}
             </div>
           ))}
           {value[0] && (
@@ -64,7 +64,7 @@ function ValueEditor({ name, value, onChange }) {
       {isLong(name, value)
         ? <textarea rows={name.startsWith('body') ? 8 : 3} className="field-box text-sm" value={value ?? ''} onChange={(e) => onChange(e.target.value)} />
         : <input className="field-box text-sm" value={value ?? ''} onChange={(e) => onChange(e.target.value)} />}
-      {/image/i.test(name) && value && <img src={value} alt="" className="mt-2 h-24 w-auto object-cover" />}
+      {/image/i.test(name) && value && <img src={normalizeImageUrl(value)} alt="" className="mt-2 h-24 w-auto object-cover" />}
     </Field>
   );
 }
@@ -231,7 +231,13 @@ export function Categories() {
   const { notify } = useApp();
   const [items, setItems] = useState(null);
   const [editing, setEditing] = useState(null);
-  const load = () => api('/api/categories').then(setItems).catch(() => {});
+  const [error, setError] = useState('');
+  const load = () => {
+    setError('');
+    api('/api/categories', { offline: false, fresh: true })
+      .then(setItems)
+      .catch((e) => { setError(e.message); setItems([]); });
+  };
   useEffect(() => { load(); }, []);
   const save = async (e) => {
     e.preventDefault();
@@ -247,6 +253,7 @@ export function Categories() {
   return (
     <>
       <AdminTitle title="Categories"><button className="btn-dark !min-h-[40px]" onClick={() => setEditing({ name: '', slug: '', description: '', imageUrl: '', sortOrder: 0, featured: true })}><Plus size={14} /> Add</button></AdminTitle>
+      {error && <div className="mb-6"><Notice tone="error">{error}</Notice></div>}
       {editing && (
         <Panel title={editing.id ? 'Edit category' : 'New category'} className="mb-6">
           <form onSubmit={save} className="grid gap-5 p-5 sm:grid-cols-2">
@@ -260,11 +267,11 @@ export function Categories() {
           </form>
         </Panel>
       )}
-      {!items ? <Spinner /> : (
-        <Table head={['', 'Name', 'Slug', 'Order', 'Homepage', '']}>
+      {!items ? <Spinner /> : (!error || items.length > 0) && (
+        <Table head={['', 'Name', 'Slug', 'Order', 'Homepage', '']} empty={items.length === 0 && 'No categories yet.'}>
           {items.map((c) => (
             <tr key={c.id}>
-              <td className="w-16 px-4 py-2">{<img src={categoryImage(c.slug)} alt="" className="h-12 w-12 object-cover" />}</td>
+              <td className="w-16 px-4 py-2"><Img src={resolveCategoryImage(c.imageUrl, c.slug)} fallback={getCategoryFallback(c.slug)} alt="" className="h-12 w-12" /></td>
               <td className="px-4 py-2 font-medium">{c.name}</td><td className="px-4 py-2 text-espresso-muted">{c.slug}</td><td className="px-4 py-2">{c.sortOrder}</td><td className="px-4 py-2">{c.featured ? 'Yes' : '—'}</td>
               <td className="px-4 py-2 text-right text-xs"><button onClick={() => setEditing({ ...c })} className="underline">Edit</button><button onClick={() => remove(c)} className="ml-3 text-red-900 underline">Delete</button></td>
             </tr>

@@ -1,13 +1,13 @@
 /**
- * Product and category pictures live in the frontend, not in the database.
+ * Product and category pictures fall back to bundled frontend assets when the backend has no custom
+ * image (or still has a seeded Unsplash placeholder):
  *
  *   src/assets/products/<product-slug>.<svg|png|jpg|jpeg|webp|avif>      main picture
  *   src/assets/products/<product-slug>--2.<ext>, --3 ...                 extra gallery pictures
  *   src/assets/categories/<category-slug>.<ext>
  *
- * Vite bundles every file in those folders, so a fresh clone shows the same pictures with no backend
- * uploads folder and no image URLs in the database. To add or change a picture, drop a file named after
- * the product's URL slug into the folder; image URLs stored by the backend are ignored by the storefront.
+ * Custom URLs from the backend (including /uploads/... paths resolved against VITE_API_URL) take
+ * precedence; bundled assets act as the default and on-error fallback.
  */
 
 const productFiles = import.meta.glob('../assets/products/*.{svg,png,jpg,jpeg,webp,avif}', { eager: true, query: '?url', import: 'default' });
@@ -57,8 +57,26 @@ export function categoryImage(slug) {
   return CATEGORIES.get(slug)?.[0] || DEFAULT_IMAGE;
 }
 
-// Older call sites pass (url, slug); the database URL is deliberately ignored.
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+/** True when a backend URL is a real uploaded/custom asset rather than a seeded Unsplash placeholder. */
+export function isCustomImageUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  return !/^https?:\/\/images\.unsplash\.com\//i.test(trimmed);
+}
+
+/** Resolves relative /uploads/... URLs against VITE_API_URL when the API is on a separate origin. */
+export function normalizeImageUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('/uploads/') && API_BASE) return `${API_BASE}${trimmed}`;
+  return trimmed;
+}
+
 export const getProductFallback = (slug) => productImage(slug);
 export const getCategoryFallback = (slug) => categoryImage(slug);
-export const resolveProductImage = (_url, slug) => productImage(slug);
-export const resolveCategoryImage = (_url, slug) => categoryImage(slug);
+export const resolveProductImage = (url, slug) => (isCustomImageUrl(url) ? normalizeImageUrl(url) : productImage(slug));
+export const resolveCategoryImage = (url, slug) => (isCustomImageUrl(url) ? normalizeImageUrl(url) : categoryImage(slug));
