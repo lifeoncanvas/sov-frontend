@@ -32,6 +32,10 @@ export default function Shop() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [reload, setReload] = useState(0);
 
+  const collections = categories.length
+    ? [['all', 'All Products'], ...categories.map((c) => [c.slug, c.name]), ['new-arrivals', 'New Arrivals'], ['bestsellers', 'Bestsellers']]
+    : COLLECTIONS;
+
   const q = params.get('q') || '';
   const sort = params.get('sort') || 'featured';
   const minPrice = params.get('min') || '';
@@ -75,7 +79,7 @@ export default function Shop() {
       <div>
         <h3 className="label mb-4">Collections</h3>
         <ul className="space-y-2.5">
-          {COLLECTIONS.map(([slug, label]) => (
+          {collections.map(([slug, label]) => (
             <li key={slug}>
               <button onClick={() => { navigate(slug === 'all' ? `/shop${q ? `?q=${encodeURIComponent(q)}` : ''}` : `/shop/${slug}${q ? `?q=${encodeURIComponent(q)}` : ''}`); setFiltersOpen(false); }}
                 className={`text-left font-display text-lg transition-colors hover:text-gold-deep ${category === slug ? 'text-gold-deep italic' : ''}`}>{label}</button>

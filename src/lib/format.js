@@ -26,3 +26,5 @@ export const PERSONALISATION_LABELS = {
   name: 'Name', initials: 'Initials', date: 'Date', message: 'Message',
   logoUrl: 'Logo', eventDetails: 'Event details', instructions: 'Special instructions',
 };
+
+export const currencyCode = () => currency;
