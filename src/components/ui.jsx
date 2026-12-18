@@ -110,10 +110,10 @@ export function SectionHeading({ eyebrow, title, text, align = 'center', classNa
 /** Thin gold ornament: line — diamond — line. */
 export function Ornament({ className = '' }) {
   return (
-    <div className={`flex items-center justify-center gap-3 text-gold ${className}`} aria-hidden="true">
-      <span className="h-px w-10 bg-gold/60" />
-      <span className="h-1.5 w-1.5 rotate-45 border border-gold" />
-      <span className="h-px w-10 bg-gold/60" />
+    <div className={`flex items-center justify-center gap-2 ${className}`} aria-hidden="true">
+      <span className="h-px w-10 bg-ink/30" />
+      <span className="h-1.5 w-1.5 bg-gold" />
+      <span className="h-px w-10 bg-ink/30" />
     </div>
   );
 }
@@ -159,7 +159,7 @@ export function Field({ label, error, children, className = '' }) {
 
 export function Notice({ tone = 'default', children }) {
   const tones = {
-    default: 'border-gold/40 bg-champagne/60 text-espresso',
+    default: 'border-ink/15 bg-white text-espresso',
     success: 'border-emerald-900/20 bg-emerald-50 text-emerald-900',
     error: 'border-red-900/20 bg-red-50 text-red-900',
   };
@@ -172,4 +172,65 @@ export function Stars({ value = 5, className = '' }) {
       {[1, 2, 3, 4, 5].map((i) => <span key={i} className={i <= Math.round(value) ? '' : 'opacity-25'}>★</span>)}
     </span>
   );
+}
+
+const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** Adds `in` once the element is on screen (same trigger as Reveal), for elements that animate themselves. */
+export function useInView(ref, margin = '0px 0px -10% 0px') {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (!('IntersectionObserver' in window)) { setInView(true); return undefined; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { rootMargin: margin });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, margin]);
+  return inView;
+}
+
+/** Gentle scroll parallax: moves the element by `speed` × its distance from the viewport centre. */
+export function useParallax(ref, speed = 0.08) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion()) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const offset = (r.top + r.height / 2 - window.innerHeight / 2) * -speed;
+      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+  }, [ref, speed]);
+}
+
+/** Counts up to a number the first time it scrolls into view. Non-numeric values are shown as they are. */
+export function CountUp({ value, duration = 1200, format = (n) => n.toLocaleString() }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, '0px');
+  const target = typeof value === 'number' ? value : Number(value);
+  const numeric = Number.isFinite(target) && value !== '' && value !== null;
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!numeric || !inView) return undefined;
+    if (reducedMotion()) { setN(target); return undefined; }
+    let raf;
+    const start = performance.now();
+    const tick = (t) => {
+      const k = Math.min((t - start) / duration, 1);
+      setN(target * (1 - (1 - k) ** 3));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, numeric, target, duration]);
+  if (!numeric) return <span ref={ref}>{value}</span>;
+  return <span ref={ref} className="tabular-nums">{format(Number.isInteger(target) ? Math.round(n) : n)}</span>;
 }

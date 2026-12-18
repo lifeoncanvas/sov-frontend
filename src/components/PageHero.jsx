@@ -4,22 +4,22 @@ import { Img } from './ui';
 export default function PageHero({ eyebrow, title, text, image, imageAlt = '', children }) {
   if (!image) {
     return (
-      <section className="border-b border-espresso/10 bg-champagne/40">
-        <div className="container-site py-16 text-center sm:py-24">
+      <section className="tech-grid border-b border-espresso/10">
+        <div className="container-site py-16 sm:py-24">
           {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-          <h1 className="display-lg mx-auto mt-4 max-w-3xl text-balance">{title}</h1>
-          {text && <p className="lede mx-auto mt-5 max-w-xl">{text}</p>}
+          <h1 className="display-xl mt-6 max-w-5xl text-balance">{title}</h1>
+          {text && <p className="lede mt-6 max-w-xl">{text}</p>}
           {children}
         </div>
       </section>
     );
   }
   return (
-    <section className="grid border-b border-espresso/10 bg-champagne/40 lg:grid-cols-2">
+    <section className="tech-grid grid border-b border-espresso/10 lg:grid-cols-2">
       <div className="flex items-center px-5 py-16 sm:px-12 lg:px-20 lg:py-28">
         <div className="max-w-lg animate-fadeUp">
           {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-          <h1 className="display-lg mt-4 text-balance">{title}</h1>
+          <h1 className="display-lg mt-6 text-balance">{title}</h1>
           {text && <p className="lede mt-6">{text}</p>}
           {children}
         </div>

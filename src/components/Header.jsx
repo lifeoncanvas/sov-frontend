@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { ArrowRight, Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const NAV = [
@@ -11,13 +11,13 @@ export const NAV = [
   { to: '/contact', label: 'Contact Us' },
 ];
 
-export function Logo({ light = false, className = '', markClassName = 'h-10 sm:h-12' }) {
+export function Logo({ light = false, className = '', markClassName = 'h-9 sm:h-10' }) {
   return (
     <Link to="/" className={`group flex items-center gap-3 leading-none ${className}`} aria-label="LICHT Signature Souvenirs — home">
       <img src="/logo-192h.png" alt="" width="88" height="96" className={`w-auto ${markClassName}`} />
       <span className="flex flex-col items-start">
-        <span className={`font-display text-[1.45rem] tracking-[0.28em] sm:text-[1.75rem] ${light ? 'text-ivory' : 'text-espresso'}`}>LICHT</span>
-        <span className={`mt-1 hidden text-[11px] font-medium uppercase tracking-[0.34em] sm:text-[11.5px] min-[380px]:block ${light ? 'text-gold-soft' : 'text-gold-deep'}`}>Signature Souvenirs</span>
+        <span className={`font-display text-[1.35rem] font-semibold tracking-[0.16em] sm:text-[1.55rem] ${light ? 'text-white' : 'text-ink'}`}>LICHT</span>
+        <span className={`mt-1 hidden font-mono text-[9.5px] uppercase tracking-[0.18em] min-[380px]:block ${light ? 'text-white/60' : 'text-espresso-muted'}`}>Signature Souvenirs</span>
       </span>
     </Link>
   );
@@ -29,10 +29,14 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { pathname } = useLocation();
-  const overHero = pathname === '/' && !scrolled && !menuOpen;
+  const overHero = false;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty('--progress', max > 0 ? Math.min(window.scrollY / max, 1).toFixed(4) : '0');
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -45,44 +49,47 @@ export default function Header() {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const iconBtn = `relative flex h-10 w-10 items-center justify-center transition-colors ${overHero ? 'text-ivory hover:text-gold-soft' : 'text-espresso hover:text-gold-deep'}`;
+  const iconBtn = `relative flex h-10 w-10 items-center justify-center transition-colors ${overHero ? 'text-white hover:text-gold' : 'text-ink hover:text-gold'}`;
   const count = cart?.itemCount || 0;
 
   return (
     <>
-      <header className={`${pathname === '/' ? 'fixed inset-x-0' : 'sticky'} top-0 z-40 transition-all duration-500 ease-silk ${overHero ? 'bg-transparent' : 'border-b border-espresso/10 bg-ivory/95 backdrop-blur'}`}>
+      <header className={`sticky top-0 z-40 transition-all duration-500 ease-silk ${scrolled ? 'border-b border-espresso/10 bg-ivory/90 backdrop-blur' : 'bg-ivory'}`}>
         <div className="container-site">
-          <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center lg:h-[92px]">
+          <div className="flex h-[68px] items-center justify-between gap-6 lg:h-[84px]">
             <div className="flex items-center gap-1">
-              <button className={`${iconBtn} lg:hidden`} onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={20} strokeWidth={1.4} /></button>
-              <button className={iconBtn} onClick={() => setSearchOpen(true)} aria-label="Search"><Search size={19} strokeWidth={1.4} /></button>
+              <button className={`${iconBtn} -ml-2 lg:hidden`} onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={20} strokeWidth={1.5} /></button>
+              <Logo light={overHero} />
             </div>
-            <Logo light={overHero} />
+            <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+              {NAV.map((n) => (
+                <NavLink key={n.to} to={n.to} end={n.to === '/'}
+                  className={({ isActive }) => `relative text-[13px] font-medium transition-colors after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:bg-gold after:transition-all ${isActive ? 'text-ink after:w-full' : 'text-espresso-soft after:w-0 hover:text-ink'}`}>
+                  {n.label}
+                </NavLink>
+              ))}
+            </nav>
             <div className="flex items-center justify-end gap-0.5">
+              <button className={iconBtn} onClick={() => setSearchOpen(true)} aria-label="Search"><Search size={18} strokeWidth={1.6} /></button>
               <Link to={user ? (user.admin ? '/admin' : '/account') : '/login'} className={`${iconBtn} hidden sm:flex`} aria-label={user ? 'Your account' : 'Sign in'}>
-                <User size={19} strokeWidth={1.4} />
+                <User size={18} strokeWidth={1.6} />
               </Link>
               <Link to={user ? '/account/wishlist' : '/login'} className={iconBtn} aria-label="Wishlist">
-                <Heart size={19} strokeWidth={1.4} />
+                <Heart size={18} strokeWidth={1.6} />
                 {wishlist.size > 0 && <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-gold" />}
               </Link>
               <button className={iconBtn} onClick={() => setCartOpen(true)} aria-label={`Shopping bag, ${count} items`}>
-                <ShoppingBag size={19} strokeWidth={1.4} />
+                <ShoppingBag size={18} strokeWidth={1.6} />
                 {count > 0 && (
-                  <span className="absolute right-0.5 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gold px-1 text-[9.5px] font-semibold text-ink">{count}</span>
+                  <span className="absolute right-0.5 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gold px-1 text-[9.5px] font-semibold text-white">{count}</span>
                 )}
               </button>
+              <Link to="/contact" className="btn-dark ml-3 hidden !min-h-[40px] rounded-full !px-5 xl:inline-flex">Get in touch <ArrowRight size={14} /></Link>
             </div>
           </div>
-          <nav className="hidden justify-center gap-9 pb-4 lg:flex" aria-label="Main">
-            {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.to === '/'}
-                className={({ isActive }) => `text-[13px] font-medium uppercase tracking-[0.22em] transition-colors ${overHero ? 'text-ivory/85 hover:text-ivory' : 'text-espresso-soft hover:text-espresso'} ${isActive ? (overHero ? '!text-ivory' : '!text-espresso underline decoration-gold underline-offset-[6px]') : ''}`}>
-                {n.label}
-              </NavLink>
-            ))}
-          </nav>
         </div>
+        {/* Reading progress: a hairline that fills as the page scrolls. */}
+        <span className="scroll-progress absolute inset-x-0 bottom-0 h-[2px] bg-gold" aria-hidden="true" />
       </header>
 
       {/* Mobile menu */}
@@ -95,10 +102,10 @@ export default function Header() {
           </div>
           <nav className="flex flex-1 flex-col overflow-y-auto px-5 py-4" aria-label="Mobile">
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => `border-b border-espresso/5 py-4 font-display text-2xl ${isActive ? 'text-gold-deep' : ''}`}>{n.label}</NavLink>
+              <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => `border-b border-espresso/5 py-4 font-display text-2xl font-semibold uppercase tracking-tight ${isActive ? 'text-gold' : ''}`}>{n.label}</NavLink>
             ))}
-            <NavLink to="/bulk-orders" className="border-b border-espresso/5 py-4 font-display text-2xl">Bulk & Event Orders</NavLink>
-            <NavLink to="/faq" className="border-b border-espresso/5 py-4 font-display text-2xl">FAQ</NavLink>
+            <NavLink to="/bulk-orders" className="border-b border-espresso/5 py-4 font-display text-2xl font-semibold uppercase tracking-tight">Bulk & Event Orders</NavLink>
+            <NavLink to="/faq" className="border-b border-espresso/5 py-4 font-display text-2xl font-semibold uppercase tracking-tight">FAQ</NavLink>
           </nav>
           <div className="grid gap-3 border-t border-espresso/10 p-5">
             <Link to="/shop" className="btn-dark">Shop Now</Link>
@@ -137,11 +144,11 @@ function SearchOverlay({ onClose }) {
         <span className="eyebrow">Search the collection</span>
         <div className="mt-4 flex items-center gap-4 border-b border-espresso/30 pb-3">
           <Search size={22} strokeWidth={1.3} className="text-gold-deep" />
-          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Candles, ring dish, gift box…"
+          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Speaker, kettle, power bank…"
             className="w-full border-0 bg-transparent p-0 font-display text-3xl placeholder:text-espresso-muted/50 focus:outline-none focus:ring-0 sm:text-5xl" />
         </div>
         <div className="mt-8 flex flex-wrap gap-2">
-          {['Wedding favours', 'Candle', 'Gift box', 'Corporate', 'Necklace'].map((s) => (
+          {['Speaker', 'Kettle', 'Power bank', 'Diffuser', 'Backpack'].map((s) => (
             <button type="button" key={s} onClick={() => { navigate(`/shop?q=${encodeURIComponent(s.split(' ')[0])}`); onClose(); }}
               className="border border-espresso/15 px-4 py-2 text-xs tracking-wide text-espresso-soft hover:border-espresso">{s}</button>
           ))}

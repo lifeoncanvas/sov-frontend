@@ -1,1579 +1,1721 @@
 {
  "note": "Offline copy of the public catalogue, used by src/lib/offline.js when the API cannot be reached. Regenerate after changing products in the admin (see README, \"Offline catalogue\").",
- "savedAt": "2026-11-06T14:07:23.301Z",
+ "savedAt": "2026-12-18T04:00:00Z",
  "categories": [
   {
    "id": 1,
-   "name": "Wedding Souvenirs",
-   "slug": "wedding-souvenirs",
-   "description": "Keepsakes for your guests, crafted to echo the day.",
+   "name": "Audio",
+   "slug": "audio",
+   "description": "Portable speakers for home, travel and the outdoors.",
    "imageUrl": null,
    "sortOrder": 1,
    "featured": true
   },
   {
    "id": 2,
-   "name": "Birthday Gifts",
-   "slug": "birthday-gifts",
-   "description": "Thoughtful pieces to mark another beautiful year.",
+   "name": "Home & Kitchen",
+   "slug": "home-kitchen",
+   "description": "Kettles, irons, diffusers and cleaners for everyday living.",
    "imageUrl": null,
    "sortOrder": 2,
    "featured": true
   },
   {
    "id": 3,
-   "name": "Corporate Gifts",
-   "slug": "corporate-gifts",
-   "description": "Refined gifting for clients, teams and partners.",
+   "name": "Phone & Car Accessories",
+   "slug": "phone-car",
+   "description": "Power banks, phone holders and in-car chargers.",
    "imageUrl": null,
    "sortOrder": 3,
    "featured": true
   },
   {
    "id": 4,
-   "name": "Personalised Gifts",
-   "slug": "personalised-gifts",
-   "description": "Names, dates and messages, finished by hand.",
+   "name": "Gadgets & Lifestyle",
+   "slug": "gadgets-lifestyle",
+   "description": "Statement gadgets, bling accessories and cameras.",
    "imageUrl": null,
    "sortOrder": 4,
    "featured": true
   },
   {
    "id": 5,
-   "name": "Gift Boxes",
-   "slug": "gift-boxes",
-   "description": "Curated collections, presented beautifully.",
+   "name": "Kids",
+   "slug": "kids",
+   "description": "Fun backpacks and accessories for children.",
    "imageUrl": null,
    "sortOrder": 5,
    "featured": true
   }
  ],
  "priceRange": {
-  "min": 18,
-  "max": 120
+  "min": 2.4,
+  "max": 80.0
  },
  "products": [
   {
-   "id": 3,
-   "name": "Personalised Soy Candle",
-   "slug": "personalised-soy-candle",
-   "shortDescription": "Hand-poured candle with a custom label for your celebration.",
-   "price": 26,
+   "id": 1,
+   "name": "Portable Speaker 3-inch",
+   "slug": "portable-speaker-3-inch",
+   "shortDescription": "Compact portable speaker with a 3-inch driver and carry handle.",
+   "price": 11.7,
    "compareAtPrice": null,
    "imageUrl": null,
-   "imageAlt": "Personalised Soy Candle",
+   "imageAlt": "Portable Speaker 3-inch",
    "hoverImageUrl": null,
-   "personalisable": true,
+   "personalisable": false,
    "inStock": true,
-   "stock": 298,
+   "stock": 100,
    "bestseller": true,
    "newArrival": true,
    "categorySlugs": [
-    "birthday-gifts",
-    "personalised-gifts",
-    "wedding-souvenirs"
+    "audio"
    ]
   },
   {
    "id": 2,
-   "name": "Monogrammed Ring Dish",
-   "slug": "monogrammed-ring-dish",
-   "shortDescription": "Porcelain ring dish, hand-finished with your initials.",
-   "price": 34,
+   "name": "Mini Cylinder Speaker",
+   "slug": "mini-cylinder-speaker",
+   "shortDescription": "Small cylinder speaker with an RGB light strip.",
+   "price": 4.0,
    "compareAtPrice": null,
    "imageUrl": null,
-   "imageAlt": "Monogrammed Ring Dish",
+   "imageAlt": "Mini Cylinder Speaker",
    "hoverImageUrl": null,
-   "personalisable": true,
+   "personalisable": false,
    "inStock": true,
-   "stock": 119,
-   "bestseller": true,
-   "newArrival": false,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
    "categorySlugs": [
-    "personalised-gifts",
-    "wedding-souvenirs"
+    "audio"
    ]
   },
   {
-   "id": 7,
-   "name": "Leather Travel Pouch",
-   "slug": "leather-travel-pouch",
-   "shortDescription": "Full-grain leather pouch, embossed with initials or a logo.",
-   "price": 64,
+   "id": 3,
+   "name": "Pocket Speaker with Strap",
+   "slug": "pocket-speaker-with-strap",
+   "shortDescription": "Palm-sized speaker with a carry strap.",
+   "price": 4.8,
    "compareAtPrice": null,
    "imageUrl": null,
-   "imageAlt": "Leather Travel Pouch",
+   "imageAlt": "Pocket Speaker with Strap",
    "hoverImageUrl": null,
-   "personalisable": true,
+   "personalisable": false,
    "inStock": true,
-   "stock": 80,
-   "bestseller": true,
-   "newArrival": false,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
    "categorySlugs": [
-    "corporate-gifts",
-    "personalised-gifts"
-   ]
-  },
-  {
-   "id": 1,
-   "name": "The Signature Keepsake Box",
-   "slug": "the-signature-keepsake-box",
-   "shortDescription": "A curated keepsake box wrapped in hand-tied ribbon.",
-   "price": 68,
-   "compareAtPrice": null,
-   "imageUrl": null,
-   "imageAlt": "The Signature Keepsake Box",
-   "hoverImageUrl": null,
-   "personalisable": true,
-   "inStock": true,
-   "stock": 40,
-   "bestseller": true,
-   "newArrival": false,
-   "categorySlugs": [
-    "gift-boxes",
-    "personalised-gifts"
-   ]
-  },
-  {
-   "id": 5,
-   "name": "Initial Pendant Necklace",
-   "slug": "initial-pendant-necklace",
-   "shortDescription": "Fine chain with an engraved initial pendant.",
-   "price": 72,
-   "compareAtPrice": null,
-   "imageUrl": null,
-   "imageAlt": "Initial Pendant Necklace",
-   "hoverImageUrl": null,
-   "personalisable": true,
-   "inStock": true,
-   "stock": 35,
-   "bestseller": true,
-   "newArrival": false,
-   "categorySlugs": [
-    "birthday-gifts",
-    "personalised-gifts"
+    "audio"
    ]
   },
   {
    "id": 4,
-   "name": "Hand-Thrown Keepsake Cups",
-   "slug": "hand-thrown-keepsake-cups",
-   "shortDescription": "A pair of stoneware cups, glazed in warm ivory.",
-   "price": 48,
+   "name": "Tube Speaker with Strap",
+   "slug": "tube-speaker-with-strap",
+   "shortDescription": "Tube-shaped speaker with a carry strap.",
+   "price": 9.5,
    "compareAtPrice": null,
    "imageUrl": null,
-   "imageAlt": "Hand-Thrown Keepsake Cups",
+   "imageAlt": "Tube Speaker with Strap",
    "hoverImageUrl": null,
-   "personalisable": true,
+   "personalisable": false,
    "inStock": true,
-   "stock": 60,
+   "stock": 100,
    "bestseller": false,
    "newArrival": true,
    "categorySlugs": [
-    "birthday-gifts",
-    "gift-boxes"
+    "audio"
    ]
   },
   {
-   "id": 11,
-   "name": "The Botanical Ritual Box",
-   "slug": "the-botanical-ritual-box",
-   "shortDescription": "A calming set of botanical skincare, beautifully boxed.",
-   "price": 82,
+   "id": 5,
+   "name": "Handheld Steam Iron Purple",
+   "slug": "handheld-steam-iron-purple",
+   "shortDescription": "Upright handheld steam iron with stand.",
+   "price": 14.2,
    "compareAtPrice": null,
    "imageUrl": null,
-   "imageAlt": "The Botanical Ritual Box",
+   "imageAlt": "Handheld Steam Iron Purple",
    "hoverImageUrl": null,
-   "personalisable": true,
+   "personalisable": false,
    "inStock": true,
-   "stock": 25,
-   "bestseller": false,
-   "newArrival": true,
-   "categorySlugs": [
-    "corporate-gifts",
-    "gift-boxes"
-   ]
-  },
-  {
-   "id": 10,
-   "name": "Artisan Chocolate Favour Box",
-   "slug": "artisan-chocolate-favour-box",
-   "shortDescription": "Six hand-finished chocolates in a keepsake box.",
-   "price": 22,
-   "compareAtPrice": null,
-   "imageUrl": null,
-   "imageAlt": "Artisan Chocolate Favour Box",
-   "hoverImageUrl": null,
-   "personalisable": true,
-   "inStock": false,
-   "stock": 0,
-   "bestseller": false,
-   "newArrival": false,
-   "categorySlugs": [
-    "birthday-gifts",
-    "gift-boxes",
-    "wedding-souvenirs"
-   ]
-  },
-  {
-   "id": 8,
-   "name": "Linen Notebook & Pen Set",
-   "slug": "linen-notebook-pen-set",
-   "shortDescription": "A cloth-bound notebook and weighted pen, presented together.",
-   "price": 39,
-   "compareAtPrice": null,
-   "imageUrl": null,
-   "imageAlt": "Linen Notebook & Pen Set",
-   "hoverImageUrl": null,
-   "personalisable": true,
-   "inStock": true,
-   "stock": 200,
+   "stock": 100,
    "bestseller": true,
    "newArrival": true,
    "categorySlugs": [
-    "corporate-gifts",
-    "personalised-gifts"
-   ]
-  },
-  {
-   "id": 9,
-   "name": "Canvas Event Tote",
-   "slug": "canvas-event-tote",
-   "shortDescription": "Natural canvas tote printed with your event details.",
-   "price": 18,
-   "compareAtPrice": null,
-   "imageUrl": null,
-   "imageAlt": "Canvas Event Tote",
-   "hoverImageUrl": null,
-   "personalisable": true,
-   "inStock": true,
-   "stock": 500,
-   "bestseller": false,
-   "newArrival": true,
-   "categorySlugs": [
-    "corporate-gifts",
-    "wedding-souvenirs"
+    "home-kitchen"
    ]
   },
   {
    "id": 6,
-   "name": "Engraved Celebration Bracelet",
-   "slug": "engraved-celebration-bracelet",
-   "shortDescription": "A slender bracelet engraved with a date that matters.",
-   "price": 58,
+   "name": "Handheld Steam Iron Cream",
+   "slug": "handheld-steam-iron-cream",
+   "shortDescription": "Compact handheld steam iron.",
+   "price": 12.1,
    "compareAtPrice": null,
    "imageUrl": null,
-   "imageAlt": "Engraved Celebration Bracelet",
+   "imageAlt": "Handheld Steam Iron Cream",
    "hoverImageUrl": null,
-   "personalisable": true,
+   "personalisable": false,
    "inStock": true,
-   "stock": 50,
+   "stock": 100,
+   "bestseller": true,
+   "newArrival": true,
+   "categorySlugs": [
+    "home-kitchen"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Volcano Aroma Diffuser Wood",
+   "slug": "volcano-aroma-diffuser-wood",
+   "shortDescription": "Volcano-style mist diffuser with flame light effect.",
+   "price": 3.9,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Volcano Aroma Diffuser Wood",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": true,
+   "newArrival": true,
+   "categorySlugs": [
+    "home-kitchen"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Smart Aroma Diffuser White",
+   "slug": "smart-aroma-diffuser-white",
+   "shortDescription": "Large diffuser with digital display and colour light.",
+   "price": 28.5,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Smart Aroma Diffuser White",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
    "bestseller": false,
    "newArrival": true,
    "categorySlugs": [
-    "personalised-gifts",
-    "wedding-souvenirs"
+    "home-kitchen"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Vacuum Flask Bottle",
+   "slug": "vacuum-flask-bottle",
+   "shortDescription": "Insulated flask bottle in assorted colours.",
+   "price": 3.2,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Vacuum Flask Bottle",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "home-kitchen"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Folding Phone Holder Grey",
+   "slug": "folding-phone-holder-grey",
+   "shortDescription": "Foldable tripod-style phone stand.",
+   "price": 3.6,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Folding Phone Holder Grey",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "phone-car"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Magnetic Power Bank Black",
+   "slug": "magnetic-power-bank-black",
+   "shortDescription": "Slim magnetic wireless power bank.",
+   "price": 12.8,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Magnetic Power Bank Black",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": true,
+   "newArrival": true,
+   "categorySlugs": [
+    "phone-car"
    ]
   },
   {
    "id": 12,
-   "name": "Pressed Bloom Keepsake Frame",
-   "slug": "pressed-bloom-keepsake-frame",
-   "shortDescription": "Preserve wedding or celebration flowers in a float frame.",
-   "price": 120,
+   "name": "Portable Spot Cleaner",
+   "slug": "portable-spot-cleaner",
+   "shortDescription": "Portable spot cleaner with hose and brush head.",
+   "price": 80.0,
    "compareAtPrice": null,
    "imageUrl": null,
-   "imageAlt": "Pressed Bloom Keepsake Frame",
+   "imageAlt": "Portable Spot Cleaner",
    "hoverImageUrl": null,
-   "personalisable": true,
+   "personalisable": false,
    "inStock": true,
-   "stock": 15,
+   "stock": 100,
    "bestseller": false,
    "newArrival": true,
    "categorySlugs": [
-    "personalised-gifts",
-    "wedding-souvenirs"
+    "home-kitchen"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Electric Kettle 2.5 L Red",
+   "slug": "electric-kettle-2-5-l-red",
+   "shortDescription": "2.5-litre electric kettle in red.",
+   "price": 15.0,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Electric Kettle 2.5 L Red",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": true,
+   "newArrival": true,
+   "categorySlugs": [
+    "home-kitchen"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Window Glass Cleaner Grey",
+   "slug": "window-glass-cleaner-grey",
+   "shortDescription": "Automatic window glass cleaner.",
+   "price": 77.8,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Window Glass Cleaner Grey",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "home-kitchen"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Wireless Car Charger Holder",
+   "slug": "wireless-car-charger-holder",
+   "shortDescription": "Car phone mount with wireless charging.",
+   "price": 6.9,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Wireless Car Charger Holder",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "phone-car"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Mini Magnetic Power Bank",
+   "slug": "mini-magnetic-power-bank",
+   "shortDescription": "Compact magnetic power bank.",
+   "price": 3.9,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Mini Magnetic Power Bank",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "phone-car"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Lint Remover",
+   "slug": "lint-remover",
+   "shortDescription": "Rechargeable lint remover with digital display.",
+   "price": 2.5,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Lint Remover",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": true,
+   "newArrival": true,
+   "categorySlugs": [
+    "home-kitchen"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Diamond Bling Bottle",
+   "slug": "diamond-bling-bottle",
+   "shortDescription": "Rhinestone-covered bottle with pearl strap.",
+   "price": 5.9,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Diamond Bling Bottle",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "gadgets-lifestyle"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Diamond Mini Fan",
+   "slug": "diamond-mini-fan",
+   "shortDescription": "Rhinestone handheld mini fan.",
+   "price": 4.9,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Diamond Mini Fan",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "gadgets-lifestyle"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Handheld Gimbal Pocket Camera",
+   "slug": "handheld-gimbal-pocket-camera",
+   "shortDescription": "Pocket camera on a handheld gimbal.",
+   "price": 50.0,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Handheld Gimbal Pocket Camera",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "gadgets-lifestyle"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Kids Cartoon Backpack",
+   "slug": "kids-cartoon-backpack",
+   "shortDescription": "Children's backpack with cartoon badges.",
+   "price": 4.9,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Kids Cartoon Backpack",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "kids"
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Kids Sunglasses",
+   "slug": "kids-sunglasses",
+   "shortDescription": "Fun children's sunglasses with ears.",
+   "price": 2.4,
+   "compareAtPrice": null,
+   "imageUrl": null,
+   "imageAlt": "Kids Sunglasses",
+   "hoverImageUrl": null,
+   "personalisable": false,
+   "inStock": true,
+   "stock": 100,
+   "bestseller": false,
+   "newArrival": true,
+   "categorySlugs": [
+    "kids"
    ]
   }
  ],
  "details": {
-  "personalised-soy-candle": {
-   "id": 3,
-   "name": "Personalised Soy Candle",
-   "slug": "personalised-soy-candle",
-   "shortDescription": "Hand-poured candle with a custom label for your celebration.",
-   "description": "A clean-burning soy candle in an amber glass vessel. Your names, date and a short message are printed on a textured label.",
-   "specifications": [
-    {
-     "label": "Burn time",
-     "value": "approx. 40 hours"
-    },
-    {
-     "label": "Wax",
-     "value": "Natural soy"
-    },
-    {
-     "label": "Vessel",
-     "value": "Amber glass, 200 ml"
-    },
-    {
-     "label": "Minimum order",
-     "value": "1"
-    }
-   ],
-   "price": 26,
-   "compareAtPrice": null,
-   "stock": 298,
-   "inStock": true,
-   "active": true,
-   "featured": true,
-   "bestseller": true,
-   "newArrival": true,
-   "soldCount": 142,
-   "images": [
-    {
-     "url": null,
-     "altText": "Personalised Soy Candle"
-    },
-    {
-     "url": null,
-     "altText": "Personalised Soy Candle"
-    },
-    {
-     "url": null,
-     "altText": "Personalised Soy Candle"
-    },
-    {
-     "url": null,
-     "altText": "Personalised Soy Candle"
-    },
-    {
-     "url": null,
-     "altText": "Personalised Soy Candle"
-    },
-    {
-     "url": null,
-     "altText": "Personalised Soy Candle"
-    }
-   ],
-   "categories": [
-    {
-     "id": 4,
-     "name": "Personalised Gifts",
-     "slug": "personalised-gifts",
-     "description": "Names, dates and messages, finished by hand.",
-     "imageUrl": null,
-     "sortOrder": 4,
-     "featured": true
-    },
-    {
-     "id": 2,
-     "name": "Birthday Gifts",
-     "slug": "birthday-gifts",
-     "description": "Thoughtful pieces to mark another beautiful year.",
-     "imageUrl": null,
-     "sortOrder": 2,
-     "featured": true
-    },
-    {
-     "id": 1,
-     "name": "Wedding Souvenirs",
-     "slug": "wedding-souvenirs",
-     "description": "Keepsakes for your guests, crafted to echo the day.",
-     "imageUrl": null,
-     "sortOrder": 1,
-     "featured": true
-    }
-   ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": true,
-    "allowInitials": false,
-    "allowDate": true,
-    "allowMessage": true,
-    "allowLogo": false,
-    "allowEventDetails": true,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
-   "averageRating": null,
-   "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:17.244885Z"
-  },
-  "monogrammed-ring-dish": {
-   "id": 2,
-   "name": "Monogrammed Ring Dish",
-   "slug": "monogrammed-ring-dish",
-   "shortDescription": "Porcelain ring dish, hand-finished with your initials.",
-   "description": "A small porcelain dish for rings and treasured pieces, finished with a monogram or wedding date in soft gold.",
-   "specifications": [
-    {
-     "label": "Diameter",
-     "value": "10 cm"
-    },
-    {
-     "label": "Material",
-     "value": "Porcelain, gold lustre"
-    },
-    {
-     "label": "Care",
-     "value": "Hand wash only"
-    },
-    {
-     "label": "Lead time",
-     "value": "7–10 working days"
-    }
-   ],
-   "price": 34,
-   "compareAtPrice": null,
-   "stock": 119,
-   "inStock": true,
-   "active": true,
-   "featured": true,
-   "bestseller": true,
-   "newArrival": false,
-   "soldCount": 89,
-   "images": [
-    {
-     "url": null,
-     "altText": "Monogrammed Ring Dish"
-    },
-    {
-     "url": null,
-     "altText": "Monogrammed Ring Dish"
-    },
-    {
-     "url": null,
-     "altText": "Monogrammed Ring Dish"
-    },
-    {
-     "url": null,
-     "altText": "Monogrammed Ring Dish"
-    }
-   ],
-   "categories": [
-    {
-     "id": 4,
-     "name": "Personalised Gifts",
-     "slug": "personalised-gifts",
-     "description": "Names, dates and messages, finished by hand.",
-     "imageUrl": null,
-     "sortOrder": 4,
-     "featured": true
-    },
-    {
-     "id": 1,
-     "name": "Wedding Souvenirs",
-     "slug": "wedding-souvenirs",
-     "description": "Keepsakes for your guests, crafted to echo the day.",
-     "imageUrl": null,
-     "sortOrder": 1,
-     "featured": true
-    }
-   ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": false,
-    "allowInitials": true,
-    "allowDate": true,
-    "allowMessage": false,
-    "allowLogo": false,
-    "allowEventDetails": false,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 4
-   },
-   "averageRating": null,
-   "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:16.108911Z"
-  },
-  "leather-travel-pouch": {
-   "id": 7,
-   "name": "Leather Travel Pouch",
-   "slug": "leather-travel-pouch",
-   "shortDescription": "Full-grain leather pouch, embossed with initials or a logo.",
-   "description": "A structured leather pouch for travel essentials. Blind-embossed with initials or a company logo — ideal for client gifting.",
-   "specifications": [
-    {
-     "label": "Dimensions",
-     "value": "22 × 14 cm"
-    },
-    {
-     "label": "Material",
-     "value": "Full-grain leather"
-    },
-    {
-     "label": "Lining",
-     "value": "Cotton twill"
-    },
-    {
-     "label": "Corporate minimum",
-     "value": "20 units for logo embossing"
-    }
-   ],
-   "price": 64,
-   "compareAtPrice": null,
-   "stock": 80,
-   "inStock": true,
-   "active": true,
-   "featured": true,
-   "bestseller": true,
-   "newArrival": false,
-   "soldCount": 73,
-   "images": [
-    {
-     "url": null,
-     "altText": "Leather Travel Pouch"
-    },
-    {
-     "url": null,
-     "altText": "Leather Travel Pouch"
-    },
-    {
-     "url": null,
-     "altText": "Leather Travel Pouch"
-    },
-    {
-     "url": null,
-     "altText": "Leather Travel Pouch"
-    }
-   ],
-   "categories": [
-    {
-     "id": 4,
-     "name": "Personalised Gifts",
-     "slug": "personalised-gifts",
-     "description": "Names, dates and messages, finished by hand.",
-     "imageUrl": null,
-     "sortOrder": 4,
-     "featured": true
-    },
-    {
-     "id": 3,
-     "name": "Corporate Gifts",
-     "slug": "corporate-gifts",
-     "description": "Refined gifting for clients, teams and partners.",
-     "imageUrl": null,
-     "sortOrder": 3,
-     "featured": true
-    }
-   ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": false,
-    "allowInitials": true,
-    "allowDate": false,
-    "allowMessage": false,
-    "allowLogo": true,
-    "allowEventDetails": true,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
-   "averageRating": null,
-   "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:25.040289Z"
-  },
-  "the-signature-keepsake-box": {
+  "portable-speaker-3-inch": {
    "id": 1,
-   "name": "The Signature Keepsake Box",
-   "slug": "the-signature-keepsake-box",
-   "shortDescription": "A curated keepsake box wrapped in hand-tied ribbon.",
-   "description": "Our signature presentation: a rigid keepsake box lined in ivory, holding a selection of small treasures and a handwritten card. Designed to be kept long after the gift is opened.",
+   "name": "Portable Speaker 3-inch",
+   "slug": "portable-speaker-3-inch",
+   "shortDescription": "Compact portable speaker with a 3-inch driver and carry handle.",
+   "description": "A compact portable speaker in a black fabric finish, fitted with a 3-inch driver and a built-in carry handle.",
    "specifications": [
     {
-     "label": "Dimensions",
-     "value": "24 × 18 × 9 cm"
+     "label": "Size",
+     "value": "3 inch"
     },
     {
-     "label": "Materials",
-     "value": "Rigid board, cotton ribbon"
-    },
-    {
-     "label": "Includes",
-     "value": "Handwritten card"
-    },
-    {
-     "label": "Lead time",
-     "value": "3–5 working days"
+     "label": "Colour",
+     "value": "Black"
     }
    ],
-   "price": 68,
+   "price": 11.7,
    "compareAtPrice": null,
-   "stock": 40,
+   "stock": 100,
    "inStock": true,
    "active": true,
    "featured": true,
    "bestseller": true,
-   "newArrival": false,
-   "soldCount": 64,
-   "images": [
-    {
-     "url": null,
-     "altText": "The Signature Keepsake Box"
-    },
-    {
-     "url": null,
-     "altText": "The Signature Keepsake Box"
-    },
-    {
-     "url": null,
-     "altText": "The Signature Keepsake Box"
-    },
-    {
-     "url": null,
-     "altText": "The Signature Keepsake Box"
-    }
-   ],
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
    "categories": [
     {
-     "id": 4,
-     "name": "Personalised Gifts",
-     "slug": "personalised-gifts",
-     "description": "Names, dates and messages, finished by hand.",
+     "id": 1,
+     "name": "Audio",
+     "slug": "audio",
+     "description": "Portable speakers for home, travel and the outdoors.",
      "imageUrl": null,
-     "sortOrder": 4,
-     "featured": true
-    },
-    {
-     "id": 5,
-     "name": "Gift Boxes",
-     "slug": "gift-boxes",
-     "description": "Curated collections, presented beautifully.",
-     "imageUrl": null,
-     "sortOrder": 5,
+     "sortOrder": 1,
      "featured": true
     }
    ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": true,
-    "allowInitials": false,
-    "allowDate": false,
-    "allowMessage": true,
-    "allowLogo": false,
-    "allowEventDetails": false,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
+   "personalisation": null,
    "averageRating": null,
    "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:14.952704Z"
+   "createdAt": "2026-12-18T04:00:00Z"
   },
-  "initial-pendant-necklace": {
-   "id": 5,
-   "name": "Initial Pendant Necklace",
-   "slug": "initial-pendant-necklace",
-   "shortDescription": "Fine chain with an engraved initial pendant.",
-   "description": "A delicate pendant engraved with an initial of your choice, presented in a linen pouch inside our signature box.",
+  "mini-cylinder-speaker": {
+   "id": 2,
+   "name": "Mini Cylinder Speaker",
+   "slug": "mini-cylinder-speaker",
+   "shortDescription": "Small cylinder speaker with an RGB light strip.",
+   "description": "A small cylinder-shaped portable speaker with a fabric grille and side light strip.",
    "specifications": [
     {
-     "label": "Chain length",
-     "value": "45 cm"
+     "label": "Size",
+     "value": "12 x 8.8 x 10.5 cm"
     },
     {
-     "label": "Finish",
-     "value": "Gold-plated sterling silver"
-    },
-    {
-     "label": "Pendant",
-     "value": "12 mm"
-    },
-    {
-     "label": "Presentation",
-     "value": "Linen pouch, gift box"
+     "label": "Colour",
+     "value": "Black"
     }
    ],
-   "price": 72,
+   "price": 4.0,
    "compareAtPrice": null,
-   "stock": 35,
+   "stock": 100,
    "inStock": true,
    "active": true,
-   "featured": true,
-   "bestseller": true,
-   "newArrival": false,
-   "soldCount": 57,
-   "images": [
-    {
-     "url": null,
-     "altText": "Initial Pendant Necklace"
-    },
-    {
-     "url": null,
-     "altText": "Initial Pendant Necklace"
-    },
-    {
-     "url": null,
-     "altText": "Initial Pendant Necklace"
-    },
-    {
-     "url": null,
-     "altText": "Initial Pendant Necklace"
-    }
-   ],
+   "featured": false,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
    "categories": [
     {
-     "id": 2,
-     "name": "Birthday Gifts",
-     "slug": "birthday-gifts",
-     "description": "Thoughtful pieces to mark another beautiful year.",
+     "id": 1,
+     "name": "Audio",
+     "slug": "audio",
+     "description": "Portable speakers for home, travel and the outdoors.",
      "imageUrl": null,
-     "sortOrder": 2,
-     "featured": true
-    },
-    {
-     "id": 4,
-     "name": "Personalised Gifts",
-     "slug": "personalised-gifts",
-     "description": "Names, dates and messages, finished by hand.",
-     "imageUrl": null,
-     "sortOrder": 4,
+     "sortOrder": 1,
      "featured": true
     }
    ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": false,
-    "allowInitials": true,
-    "allowDate": false,
-    "allowMessage": false,
-    "allowLogo": false,
-    "allowEventDetails": false,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
+   "personalisation": null,
    "averageRating": null,
    "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:20.971179Z"
+   "createdAt": "2026-12-18T04:00:00Z"
   },
-  "hand-thrown-keepsake-cups": {
+  "pocket-speaker-with-strap": {
+   "id": 3,
+   "name": "Pocket Speaker with Strap",
+   "slug": "pocket-speaker-with-strap",
+   "shortDescription": "Palm-sized speaker with a carry strap.",
+   "description": "A palm-sized rectangular portable speaker with a fabric finish and a carry strap.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "9.5 x 4.3 x 7.5 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "Black"
+    }
+   ],
+   "price": 4.8,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": false,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 1,
+     "name": "Audio",
+     "slug": "audio",
+     "description": "Portable speakers for home, travel and the outdoors.",
+     "imageUrl": null,
+     "sortOrder": 1,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "tube-speaker-with-strap": {
    "id": 4,
-   "name": "Hand-Thrown Keepsake Cups",
-   "slug": "hand-thrown-keepsake-cups",
-   "shortDescription": "A pair of stoneware cups, glazed in warm ivory.",
-   "description": "Thrown on the wheel by local ceramicists, each pair is subtly unique. Optional engraved initials on the base.",
+   "name": "Tube Speaker with Strap",
+   "slug": "tube-speaker-with-strap",
+   "shortDescription": "Tube-shaped speaker with a carry strap.",
+   "description": "A tube-shaped portable speaker with top controls and a carry strap.",
    "specifications": [
     {
-     "label": "Set",
-     "value": "2 cups"
+     "label": "Size",
+     "value": "23 x 9.6 x 9.6 cm"
     },
     {
-     "label": "Capacity",
-     "value": "220 ml each"
-    },
-    {
-     "label": "Material",
-     "value": "Stoneware"
-    },
-    {
-     "label": "Care",
-     "value": "Dishwasher safe"
+     "label": "Colour",
+     "value": "Black"
     }
    ],
-   "price": 48,
+   "price": 9.5,
    "compareAtPrice": null,
-   "stock": 60,
+   "stock": 100,
    "inStock": true,
    "active": true,
    "featured": true,
    "bestseller": false,
    "newArrival": true,
-   "soldCount": 41,
-   "images": [
-    {
-     "url": null,
-     "altText": "Hand-Thrown Keepsake Cups"
-    },
-    {
-     "url": null,
-     "altText": "Hand-Thrown Keepsake Cups"
-    },
-    {
-     "url": null,
-     "altText": "Hand-Thrown Keepsake Cups"
-    },
-    {
-     "url": null,
-     "altText": "Hand-Thrown Keepsake Cups"
-    }
-   ],
-   "categories": [
-    {
-     "id": 2,
-     "name": "Birthday Gifts",
-     "slug": "birthday-gifts",
-     "description": "Thoughtful pieces to mark another beautiful year.",
-     "imageUrl": null,
-     "sortOrder": 2,
-     "featured": true
-    },
-    {
-     "id": 5,
-     "name": "Gift Boxes",
-     "slug": "gift-boxes",
-     "description": "Curated collections, presented beautifully.",
-     "imageUrl": null,
-     "sortOrder": 5,
-     "featured": true
-    }
-   ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": false,
-    "allowInitials": true,
-    "allowDate": false,
-    "allowMessage": false,
-    "allowLogo": false,
-    "allowEventDetails": false,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 6
-   },
-   "averageRating": null,
-   "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:19.204825Z"
-  },
-  "the-botanical-ritual-box": {
-   "id": 11,
-   "name": "The Botanical Ritual Box",
-   "slug": "the-botanical-ritual-box",
-   "shortDescription": "A calming set of botanical skincare, beautifully boxed.",
-   "description": "Hand cream, body oil and a botanical balm, nestled in our ivory gift box with a message card.",
-   "specifications": [
-    {
-     "label": "Includes",
-     "value": "3 full-size products"
-    },
-    {
-     "label": "Scent",
-     "value": "Neroli & cedar"
-    },
-    {
-     "label": "Vegan",
-     "value": "Yes"
-    },
-    {
-     "label": "Gift message",
-     "value": "Included"
-    }
-   ],
-   "price": 82,
-   "compareAtPrice": null,
-   "stock": 25,
-   "inStock": true,
-   "active": true,
-   "featured": true,
-   "bestseller": false,
-   "newArrival": true,
-   "soldCount": 19,
-   "images": [
-    {
-     "url": null,
-     "altText": "The Botanical Ritual Box"
-    },
-    {
-     "url": null,
-     "altText": "The Botanical Ritual Box"
-    },
-    {
-     "url": null,
-     "altText": "The Botanical Ritual Box"
-    },
-    {
-     "url": null,
-     "altText": "The Botanical Ritual Box"
-    }
-   ],
-   "categories": [
-    {
-     "id": 5,
-     "name": "Gift Boxes",
-     "slug": "gift-boxes",
-     "description": "Curated collections, presented beautifully.",
-     "imageUrl": null,
-     "sortOrder": 5,
-     "featured": true
-    },
-    {
-     "id": 3,
-     "name": "Corporate Gifts",
-     "slug": "corporate-gifts",
-     "description": "Refined gifting for clients, teams and partners.",
-     "imageUrl": null,
-     "sortOrder": 3,
-     "featured": true
-    }
-   ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": false,
-    "allowInitials": false,
-    "allowDate": false,
-    "allowMessage": true,
-    "allowLogo": false,
-    "allowEventDetails": false,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
-   "averageRating": null,
-   "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:33.358335Z"
-  },
-  "artisan-chocolate-favour-box": {
-   "id": 10,
-   "name": "Artisan Chocolate Favour Box",
-   "slug": "artisan-chocolate-favour-box",
-   "shortDescription": "Six hand-finished chocolates in a keepsake box.",
-   "description": "Six seasonal chocolates from a small chocolatier, packed in a slim box with a personalised belly band.",
-   "specifications": [
-    {
-     "label": "Pieces",
-     "value": "6"
-    },
-    {
-     "label": "Shelf life",
-     "value": "6 weeks"
-    },
-    {
-     "label": "Allergens",
-     "value": "Contains milk, may contain nuts"
-    },
-    {
-     "label": "Packaging",
-     "value": "Recyclable"
-    }
-   ],
-   "price": 22,
-   "compareAtPrice": null,
-   "stock": 0,
-   "inStock": false,
-   "active": true,
-   "featured": false,
-   "bestseller": false,
-   "newArrival": false,
-   "soldCount": 112,
-   "images": [
-    {
-     "url": null,
-     "altText": "Artisan Chocolate Favour Box"
-    },
-    {
-     "url": null,
-     "altText": "Artisan Chocolate Favour Box"
-    },
-    {
-     "url": null,
-     "altText": "Artisan Chocolate Favour Box"
-    }
-   ],
+   "soldCount": 0,
+   "images": [],
    "categories": [
     {
      "id": 1,
-     "name": "Wedding Souvenirs",
-     "slug": "wedding-souvenirs",
-     "description": "Keepsakes for your guests, crafted to echo the day.",
+     "name": "Audio",
+     "slug": "audio",
+     "description": "Portable speakers for home, travel and the outdoors.",
      "imageUrl": null,
      "sortOrder": 1,
      "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "handheld-steam-iron-purple": {
+   "id": 5,
+   "name": "Handheld Steam Iron Purple",
+   "slug": "handheld-steam-iron-purple",
+   "shortDescription": "Upright handheld steam iron with stand.",
+   "description": "A handheld garment steamer and iron with a charging stand, supplied with a heat-resistant glove.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "28 x 11 x 11.5 cm"
     },
     {
-     "id": 5,
-     "name": "Gift Boxes",
-     "slug": "gift-boxes",
-     "description": "Curated collections, presented beautifully.",
-     "imageUrl": null,
-     "sortOrder": 5,
-     "featured": true
-    },
+     "label": "Colour",
+     "value": "Purple"
+    }
+   ],
+   "price": 14.2,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": true,
+   "bestseller": true,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
     {
      "id": 2,
-     "name": "Birthday Gifts",
-     "slug": "birthday-gifts",
-     "description": "Thoughtful pieces to mark another beautiful year.",
+     "name": "Home & Kitchen",
+     "slug": "home-kitchen",
+     "description": "Kettles, irons, diffusers and cleaners for everyday living.",
      "imageUrl": null,
      "sortOrder": 2,
      "featured": true
     }
    ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": true,
-    "allowInitials": false,
-    "allowDate": true,
-    "allowMessage": true,
-    "allowLogo": false,
-    "allowEventDetails": false,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
+   "personalisation": null,
    "averageRating": null,
    "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:31.507529Z"
+   "createdAt": "2026-12-18T04:00:00Z"
   },
-  "linen-notebook-pen-set": {
-   "id": 8,
-   "name": "Linen Notebook & Pen Set",
-   "slug": "linen-notebook-pen-set",
-   "shortDescription": "A cloth-bound notebook and weighted pen, presented together.",
-   "description": "Lay-flat notebook bound in natural linen with a matching pen. Foil-stamped with a name or company logo.",
+  "handheld-steam-iron-cream": {
+   "id": 6,
+   "name": "Handheld Steam Iron Cream",
+   "slug": "handheld-steam-iron-cream",
+   "shortDescription": "Compact handheld steam iron.",
+   "description": "A compact handheld steam iron in a cream finish, supplied boxed.",
    "specifications": [
     {
-     "label": "Notebook",
-     "value": "A5, 192 pages"
+     "label": "Size",
+     "value": "28 x 11 x 11.5 cm"
     },
     {
-     "label": "Paper",
-     "value": "100 gsm ivory"
-    },
-    {
-     "label": "Pen",
-     "value": "Weighted metal, black ink"
-    },
-    {
-     "label": "Foil",
-     "value": "Gold or blind"
+     "label": "Colour",
+     "value": "Cream"
     }
    ],
-   "price": 39,
+   "price": 12.1,
    "compareAtPrice": null,
-   "stock": 200,
+   "stock": 100,
    "inStock": true,
    "active": true,
    "featured": false,
    "bestseller": true,
    "newArrival": true,
-   "soldCount": 96,
-   "images": [
-    {
-     "url": null,
-     "altText": "Linen Notebook & Pen Set"
-    },
-    {
-     "url": null,
-     "altText": "Linen Notebook & Pen Set"
-    },
-    {
-     "url": null,
-     "altText": "Linen Notebook & Pen Set"
-    },
-    {
-     "url": null,
-     "altText": "Linen Notebook & Pen Set"
-    }
-   ],
+   "soldCount": 0,
+   "images": [],
    "categories": [
     {
-     "id": 3,
-     "name": "Corporate Gifts",
-     "slug": "corporate-gifts",
-     "description": "Refined gifting for clients, teams and partners.",
+     "id": 2,
+     "name": "Home & Kitchen",
+     "slug": "home-kitchen",
+     "description": "Kettles, irons, diffusers and cleaners for everyday living.",
      "imageUrl": null,
-     "sortOrder": 3,
-     "featured": true
-    },
-    {
-     "id": 4,
-     "name": "Personalised Gifts",
-     "slug": "personalised-gifts",
-     "description": "Names, dates and messages, finished by hand.",
-     "imageUrl": null,
-     "sortOrder": 4,
+     "sortOrder": 2,
      "featured": true
     }
    ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": true,
-    "allowInitials": true,
-    "allowDate": false,
-    "allowMessage": false,
-    "allowLogo": true,
-    "allowEventDetails": false,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
+   "personalisation": null,
    "averageRating": null,
    "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:27.420631Z"
+   "createdAt": "2026-12-18T04:00:00Z"
   },
-  "canvas-event-tote": {
+  "volcano-aroma-diffuser-wood": {
+   "id": 7,
+   "name": "Volcano Aroma Diffuser Wood",
+   "slug": "volcano-aroma-diffuser-wood",
+   "shortDescription": "Volcano-style mist diffuser with flame light effect.",
+   "description": "An aroma diffuser shaped like a volcano, with a flame-coloured light effect and a wood-grain base.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "11.6 x 11.6 x 10.2 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "Wood"
+    }
+   ],
+   "price": 3.9,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": true,
+   "bestseller": true,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 2,
+     "name": "Home & Kitchen",
+     "slug": "home-kitchen",
+     "description": "Kettles, irons, diffusers and cleaners for everyday living.",
+     "imageUrl": null,
+     "sortOrder": 2,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "smart-aroma-diffuser-white": {
+   "id": 8,
+   "name": "Smart Aroma Diffuser White",
+   "slug": "smart-aroma-diffuser-white",
+   "shortDescription": "Large diffuser with digital display and colour light.",
+   "description": "A large aroma diffuser with a digital display and colour-changing light panel.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "24.5 x 17.5 x 30 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "White"
+    }
+   ],
+   "price": 28.5,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": false,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 2,
+     "name": "Home & Kitchen",
+     "slug": "home-kitchen",
+     "description": "Kettles, irons, diffusers and cleaners for everyday living.",
+     "imageUrl": null,
+     "sortOrder": 2,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "vacuum-flask-bottle": {
    "id": 9,
-   "name": "Canvas Event Tote",
-   "slug": "canvas-event-tote",
-   "shortDescription": "Natural canvas tote printed with your event details.",
-   "description": "A sturdy cotton canvas tote — a practical favour for weddings, conferences and celebrations, printed with your event name and date.",
+   "name": "Vacuum Flask Bottle",
+   "slug": "vacuum-flask-bottle",
+   "shortDescription": "Insulated flask bottle in assorted colours.",
+   "description": "An insulated stainless-steel flask bottle, available in assorted colours.",
    "specifications": [
     {
-     "label": "Dimensions",
-     "value": "38 × 42 cm"
+     "label": "Size",
+     "value": "22.2 x 6.5 cm"
     },
     {
-     "label": "Material",
-     "value": "340 gsm cotton canvas"
-    },
-    {
-     "label": "Print",
-     "value": "One colour"
-    },
-    {
-     "label": "",
-     "value": "Bulk pricing available from 50 units"
+     "label": "Colour",
+     "value": "Assorted"
     }
    ],
-   "price": 18,
+   "price": 3.2,
    "compareAtPrice": null,
-   "stock": 500,
+   "stock": 100,
    "inStock": true,
    "active": true,
    "featured": false,
    "bestseller": false,
    "newArrival": true,
-   "soldCount": 33,
-   "images": [
-    {
-     "url": null,
-     "altText": "Canvas Event Tote"
-    },
-    {
-     "url": null,
-     "altText": "Canvas Event Tote"
-    }
-   ],
+   "soldCount": 0,
+   "images": [],
    "categories": [
     {
-     "id": 1,
-     "name": "Wedding Souvenirs",
-     "slug": "wedding-souvenirs",
-     "description": "Keepsakes for your guests, crafted to echo the day.",
+     "id": 2,
+     "name": "Home & Kitchen",
+     "slug": "home-kitchen",
+     "description": "Kettles, irons, diffusers and cleaners for everyday living.",
      "imageUrl": null,
-     "sortOrder": 1,
+     "sortOrder": 2,
      "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "folding-phone-holder-grey": {
+   "id": 10,
+   "name": "Folding Phone Holder Grey",
+   "slug": "folding-phone-holder-grey",
+   "shortDescription": "Foldable tripod-style phone stand.",
+   "description": "A foldable tripod-style phone holder that packs down small.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "19 x 6 x 2.5 cm"
     },
     {
+     "label": "Colour",
+     "value": "Grey"
+    }
+   ],
+   "price": 3.6,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": false,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
      "id": 3,
-     "name": "Corporate Gifts",
-     "slug": "corporate-gifts",
-     "description": "Refined gifting for clients, teams and partners.",
+     "name": "Phone & Car Accessories",
+     "slug": "phone-car",
+     "description": "Power banks, phone holders and in-car chargers.",
      "imageUrl": null,
      "sortOrder": 3,
      "featured": true
     }
    ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": true,
-    "allowInitials": false,
-    "allowDate": true,
-    "allowMessage": false,
-    "allowLogo": true,
-    "allowEventDetails": true,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
+   "personalisation": null,
    "averageRating": null,
    "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:29.752350Z"
+   "createdAt": "2026-12-18T04:00:00Z"
   },
-  "engraved-celebration-bracelet": {
-   "id": 6,
-   "name": "Engraved Celebration Bracelet",
-   "slug": "engraved-celebration-bracelet",
-   "shortDescription": "A slender bracelet engraved with a date that matters.",
-   "description": "Engraved on the inner band with a date, coordinates or a few words — a quiet reminder worn every day.",
+  "magnetic-power-bank-black": {
+   "id": 11,
+   "name": "Magnetic Power Bank Black",
+   "slug": "magnetic-power-bank-black",
+   "shortDescription": "Slim magnetic wireless power bank.",
+   "description": "A slim magnetic power bank that attaches to the back of a compatible phone.",
    "specifications": [
     {
-     "label": "Width",
-     "value": "4 mm"
+     "label": "Size",
+     "value": "6.7 x 10.5 x 1 cm"
     },
     {
-     "label": "Finish",
-     "value": "Gold-plated brass"
-    },
-    {
-     "label": "Sizing",
-     "value": "Adjustable"
-    },
-    {
-     "label": "Engraving",
-     "value": "Up to 30 characters"
+     "label": "Colour",
+     "value": "Black"
     }
    ],
-   "price": 58,
+   "price": 12.8,
    "compareAtPrice": null,
-   "stock": 50,
+   "stock": 100,
    "inStock": true,
    "active": true,
-   "featured": false,
-   "bestseller": false,
+   "featured": true,
+   "bestseller": true,
    "newArrival": true,
-   "soldCount": 22,
-   "images": [
-    {
-     "url": null,
-     "altText": "Engraved Celebration Bracelet"
-    },
-    {
-     "url": null,
-     "altText": "Engraved Celebration Bracelet"
-    },
-    {
-     "url": null,
-     "altText": "Engraved Celebration Bracelet"
-    },
-    {
-     "url": null,
-     "altText": "Engraved Celebration Bracelet"
-    }
-   ],
+   "soldCount": 0,
+   "images": [],
    "categories": [
     {
-     "id": 4,
-     "name": "Personalised Gifts",
-     "slug": "personalised-gifts",
-     "description": "Names, dates and messages, finished by hand.",
+     "id": 3,
+     "name": "Phone & Car Accessories",
+     "slug": "phone-car",
+     "description": "Power banks, phone holders and in-car chargers.",
      "imageUrl": null,
-     "sortOrder": 4,
-     "featured": true
-    },
-    {
-     "id": 1,
-     "name": "Wedding Souvenirs",
-     "slug": "wedding-souvenirs",
-     "description": "Keepsakes for your guests, crafted to echo the day.",
-     "imageUrl": null,
-     "sortOrder": 1,
+     "sortOrder": 3,
      "featured": true
     }
    ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": false,
-    "allowInitials": false,
-    "allowDate": true,
-    "allowMessage": true,
-    "allowLogo": false,
-    "allowEventDetails": false,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
+   "personalisation": null,
    "averageRating": null,
    "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:22.673893Z"
+   "createdAt": "2026-12-18T04:00:00Z"
   },
-  "pressed-bloom-keepsake-frame": {
+  "portable-spot-cleaner": {
    "id": 12,
-   "name": "Pressed Bloom Keepsake Frame",
-   "slug": "pressed-bloom-keepsake-frame",
-   "shortDescription": "Preserve wedding or celebration flowers in a float frame.",
-   "description": "Send us blooms from your day and we will press and mount them in an oak float frame, finished with your names and date.",
+   "name": "Portable Spot Cleaner",
+   "slug": "portable-spot-cleaner",
+   "shortDescription": "Portable spot cleaner with hose and brush head.",
+   "description": "A portable spot cleaner with a hose and brush attachment for carpets, upholstery and car seats.",
    "specifications": [
     {
-     "label": "Frame",
-     "value": "Solid oak, 30 × 40 cm"
+     "label": "Size",
+     "value": "Not specified"
     },
     {
-     "label": "Glazing",
-     "value": "Museum glass"
-    },
-    {
-     "label": "Turnaround",
-     "value": "6–8 weeks"
-    },
-    {
-     "label": "Shipping kit",
-     "value": "Provided"
+     "label": "Colour",
+     "value": "Black"
     }
    ],
-   "price": 120,
+   "price": 80.0,
    "compareAtPrice": null,
-   "stock": 15,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": true,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 2,
+     "name": "Home & Kitchen",
+     "slug": "home-kitchen",
+     "description": "Kettles, irons, diffusers and cleaners for everyday living.",
+     "imageUrl": null,
+     "sortOrder": 2,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "electric-kettle-2-5-l-red": {
+   "id": 13,
+   "name": "Electric Kettle 2.5 L Red",
+   "slug": "electric-kettle-2-5-l-red",
+   "shortDescription": "2.5-litre electric kettle in red.",
+   "description": "A 2.5-litre electric kettle with a double-wall body in red.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "2.5 L"
+    },
+    {
+     "label": "Colour",
+     "value": "Red"
+    }
+   ],
+   "price": 15.0,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": true,
+   "bestseller": true,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 2,
+     "name": "Home & Kitchen",
+     "slug": "home-kitchen",
+     "description": "Kettles, irons, diffusers and cleaners for everyday living.",
+     "imageUrl": null,
+     "sortOrder": 2,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "window-glass-cleaner-grey": {
+   "id": 14,
+   "name": "Window Glass Cleaner Grey",
+   "slug": "window-glass-cleaner-grey",
+   "shortDescription": "Automatic window glass cleaner.",
+   "description": "An automatic glass cleaner for windows and glass surfaces, supplied with power cable.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "23 x 23 x 10 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "Grey"
+    }
+   ],
+   "price": 77.8,
+   "compareAtPrice": null,
+   "stock": 100,
    "inStock": true,
    "active": true,
    "featured": false,
    "bestseller": false,
    "newArrival": true,
-   "soldCount": 8,
-   "images": [
-    {
-     "url": null,
-     "altText": "Pressed Bloom Keepsake Frame"
-    },
-    {
-     "url": null,
-     "altText": "Pressed Bloom Keepsake Frame"
-    }
-   ],
+   "soldCount": 0,
+   "images": [],
    "categories": [
     {
-     "id": 1,
-     "name": "Wedding Souvenirs",
-     "slug": "wedding-souvenirs",
-     "description": "Keepsakes for your guests, crafted to echo the day.",
+     "id": 2,
+     "name": "Home & Kitchen",
+     "slug": "home-kitchen",
+     "description": "Kettles, irons, diffusers and cleaners for everyday living.",
      "imageUrl": null,
-     "sortOrder": 1,
+     "sortOrder": 2,
      "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "wireless-car-charger-holder": {
+   "id": 15,
+   "name": "Wireless Car Charger Holder",
+   "slug": "wireless-car-charger-holder",
+   "shortDescription": "Car phone mount with wireless charging.",
+   "description": "A car phone holder with wireless charging and light accents.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "9 x 7 x 4 cm"
     },
     {
+     "label": "Colour",
+     "value": "Black"
+    }
+   ],
+   "price": 6.9,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": true,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 3,
+     "name": "Phone & Car Accessories",
+     "slug": "phone-car",
+     "description": "Power banks, phone holders and in-car chargers.",
+     "imageUrl": null,
+     "sortOrder": 3,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "mini-magnetic-power-bank": {
+   "id": 16,
+   "name": "Mini Magnetic Power Bank",
+   "slug": "mini-magnetic-power-bank",
+   "shortDescription": "Compact magnetic power bank.",
+   "description": "A compact magnetic power bank in black.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "9.5 x 6.4 x 1.4 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "Black"
+    }
+   ],
+   "price": 3.9,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": false,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 3,
+     "name": "Phone & Car Accessories",
+     "slug": "phone-car",
+     "description": "Power banks, phone holders and in-car chargers.",
+     "imageUrl": null,
+     "sortOrder": 3,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "lint-remover": {
+   "id": 17,
+   "name": "Lint Remover",
+   "slug": "lint-remover",
+   "shortDescription": "Rechargeable lint remover with digital display.",
+   "description": "A lint remover for clothes and fabrics, with a digital display.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "7 x 7 x 14.5 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "Black"
+    }
+   ],
+   "price": 2.5,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": false,
+   "bestseller": true,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 2,
+     "name": "Home & Kitchen",
+     "slug": "home-kitchen",
+     "description": "Kettles, irons, diffusers and cleaners for everyday living.",
+     "imageUrl": null,
+     "sortOrder": 2,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "diamond-bling-bottle": {
+   "id": 18,
+   "name": "Diamond Bling Bottle",
+   "slug": "diamond-bling-bottle",
+   "shortDescription": "Rhinestone-covered bottle with pearl strap.",
+   "description": "A bottle covered in rhinestones, with a pearl carry strap.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "8 x 8 x 14.5 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "Assorted"
+    }
+   ],
+   "price": 5.9,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": true,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
      "id": 4,
-     "name": "Personalised Gifts",
-     "slug": "personalised-gifts",
-     "description": "Names, dates and messages, finished by hand.",
+     "name": "Gadgets & Lifestyle",
+     "slug": "gadgets-lifestyle",
+     "description": "Statement gadgets, bling accessories and cameras.",
      "imageUrl": null,
      "sortOrder": 4,
      "featured": true
     }
    ],
-   "personalisation": {
-    "enabled": true,
-    "allowName": true,
-    "allowInitials": false,
-    "allowDate": true,
-    "allowMessage": false,
-    "allowLogo": false,
-    "allowEventDetails": true,
-    "allowInstructions": true,
-    "messageMaxLength": 120,
-    "extraCost": 0
-   },
+   "personalisation": null,
    "averageRating": null,
    "reviewCount": 0,
-   "createdAt": "2026-11-04T09:28:35.678589Z"
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "diamond-mini-fan": {
+   "id": 19,
+   "name": "Diamond Mini Fan",
+   "slug": "diamond-mini-fan",
+   "shortDescription": "Rhinestone handheld mini fan.",
+   "description": "A handheld mini fan with a rhinestone finish.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "3.8 x 4.4 x 9.8 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "Assorted"
+    }
+   ],
+   "price": 4.9,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": false,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 4,
+     "name": "Gadgets & Lifestyle",
+     "slug": "gadgets-lifestyle",
+     "description": "Statement gadgets, bling accessories and cameras.",
+     "imageUrl": null,
+     "sortOrder": 4,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "handheld-gimbal-pocket-camera": {
+   "id": 20,
+   "name": "Handheld Gimbal Pocket Camera",
+   "slug": "handheld-gimbal-pocket-camera",
+   "shortDescription": "Pocket camera on a handheld gimbal.",
+   "description": "A pocket camera on a handheld stabilising gimbal, supplied with accessories.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "Not specified"
+    },
+    {
+     "label": "Colour",
+     "value": "Assorted"
+    }
+   ],
+   "price": 50.0,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": true,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 4,
+     "name": "Gadgets & Lifestyle",
+     "slug": "gadgets-lifestyle",
+     "description": "Statement gadgets, bling accessories and cameras.",
+     "imageUrl": null,
+     "sortOrder": 4,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "kids-cartoon-backpack": {
+   "id": 21,
+   "name": "Kids Cartoon Backpack",
+   "slug": "kids-cartoon-backpack",
+   "shortDescription": "Children's backpack with cartoon badges.",
+   "description": "A children's backpack decorated with cartoon badges.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "34 x 25 x 20 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "Assorted"
+    }
+   ],
+   "price": 4.9,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": false,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 5,
+     "name": "Kids",
+     "slug": "kids",
+     "description": "Fun backpacks and accessories for children.",
+     "imageUrl": null,
+     "sortOrder": 5,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
+  },
+  "kids-sunglasses": {
+   "id": 22,
+   "name": "Kids Sunglasses",
+   "slug": "kids-sunglasses",
+   "shortDescription": "Fun children's sunglasses with ears.",
+   "description": "Playful children's sunglasses with round lenses and ear details.",
+   "specifications": [
+    {
+     "label": "Size",
+     "value": "17 x 8 x 8 cm"
+    },
+    {
+     "label": "Colour",
+     "value": "Assorted"
+    }
+   ],
+   "price": 2.4,
+   "compareAtPrice": null,
+   "stock": 100,
+   "inStock": true,
+   "active": true,
+   "featured": false,
+   "bestseller": false,
+   "newArrival": true,
+   "soldCount": 0,
+   "images": [],
+   "categories": [
+    {
+     "id": 5,
+     "name": "Kids",
+     "slug": "kids",
+     "description": "Fun backpacks and accessories for children.",
+     "imageUrl": null,
+     "sortOrder": 5,
+     "featured": true
+    }
+   ],
+   "personalisation": null,
+   "averageRating": null,
+   "reviewCount": 0,
+   "createdAt": "2026-12-18T04:00:00Z"
   }
  },
  "related": {
-  "personalised-soy-candle": [
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "hand-thrown-keepsake-cups",
-   "canvas-event-tote",
-   "engraved-celebration-bracelet",
-   "pressed-bloom-keepsake-frame"
+  "portable-speaker-3-inch": [
+   "mini-cylinder-speaker",
+   "pocket-speaker-with-strap",
+   "tube-speaker-with-strap"
   ],
-  "monogrammed-ring-dish": [
-   "personalised-soy-candle",
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "canvas-event-tote",
-   "engraved-celebration-bracelet",
-   "pressed-bloom-keepsake-frame"
+  "mini-cylinder-speaker": [
+   "portable-speaker-3-inch",
+   "pocket-speaker-with-strap",
+   "tube-speaker-with-strap"
   ],
-  "leather-travel-pouch": [
-   "personalised-soy-candle",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "canvas-event-tote",
-   "engraved-celebration-bracelet",
-   "the-botanical-ritual-box",
-   "pressed-bloom-keepsake-frame"
+  "pocket-speaker-with-strap": [
+   "portable-speaker-3-inch",
+   "mini-cylinder-speaker",
+   "tube-speaker-with-strap"
   ],
-  "the-signature-keepsake-box": [
-   "personalised-soy-candle",
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "leather-travel-pouch",
-   "initial-pendant-necklace",
-   "hand-thrown-keepsake-cups",
-   "engraved-celebration-bracelet",
-   "the-botanical-ritual-box",
-   "pressed-bloom-keepsake-frame"
+  "tube-speaker-with-strap": [
+   "portable-speaker-3-inch",
+   "mini-cylinder-speaker",
+   "pocket-speaker-with-strap"
   ],
-  "initial-pendant-necklace": [
-   "personalised-soy-candle",
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "hand-thrown-keepsake-cups",
-   "engraved-celebration-bracelet",
-   "pressed-bloom-keepsake-frame"
+  "handheld-steam-iron-purple": [
+   "handheld-steam-iron-cream",
+   "volcano-aroma-diffuser-wood",
+   "smart-aroma-diffuser-white",
+   "vacuum-flask-bottle",
+   "portable-spot-cleaner",
+   "electric-kettle-2-5-l-red",
+   "window-glass-cleaner-grey",
+   "lint-remover"
   ],
-  "hand-thrown-keepsake-cups": [
-   "personalised-soy-candle",
-   "artisan-chocolate-favour-box",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "the-botanical-ritual-box"
+  "handheld-steam-iron-cream": [
+   "handheld-steam-iron-purple",
+   "volcano-aroma-diffuser-wood",
+   "smart-aroma-diffuser-white",
+   "vacuum-flask-bottle",
+   "portable-spot-cleaner",
+   "electric-kettle-2-5-l-red",
+   "window-glass-cleaner-grey",
+   "lint-remover"
   ],
-  "the-botanical-ritual-box": [
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "hand-thrown-keepsake-cups",
-   "canvas-event-tote"
+  "volcano-aroma-diffuser-wood": [
+   "handheld-steam-iron-purple",
+   "handheld-steam-iron-cream",
+   "smart-aroma-diffuser-white",
+   "vacuum-flask-bottle",
+   "portable-spot-cleaner",
+   "electric-kettle-2-5-l-red",
+   "window-glass-cleaner-grey",
+   "lint-remover"
   ],
-  "artisan-chocolate-favour-box": [
-   "personalised-soy-candle",
-   "monogrammed-ring-dish",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "hand-thrown-keepsake-cups",
-   "canvas-event-tote",
-   "engraved-celebration-bracelet",
-   "the-botanical-ritual-box",
-   "pressed-bloom-keepsake-frame"
+  "smart-aroma-diffuser-white": [
+   "handheld-steam-iron-purple",
+   "handheld-steam-iron-cream",
+   "volcano-aroma-diffuser-wood",
+   "vacuum-flask-bottle",
+   "portable-spot-cleaner",
+   "electric-kettle-2-5-l-red",
+   "window-glass-cleaner-grey",
+   "lint-remover"
   ],
-  "linen-notebook-pen-set": [
-   "personalised-soy-candle",
-   "monogrammed-ring-dish",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "canvas-event-tote",
-   "engraved-celebration-bracelet",
-   "the-botanical-ritual-box",
-   "pressed-bloom-keepsake-frame"
+  "vacuum-flask-bottle": [
+   "handheld-steam-iron-purple",
+   "handheld-steam-iron-cream",
+   "volcano-aroma-diffuser-wood",
+   "smart-aroma-diffuser-white",
+   "portable-spot-cleaner",
+   "electric-kettle-2-5-l-red",
+   "window-glass-cleaner-grey",
+   "lint-remover"
   ],
-  "canvas-event-tote": [
-   "personalised-soy-candle",
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "leather-travel-pouch",
-   "engraved-celebration-bracelet",
-   "the-botanical-ritual-box",
-   "pressed-bloom-keepsake-frame"
+  "folding-phone-holder-grey": [
+   "magnetic-power-bank-black",
+   "wireless-car-charger-holder",
+   "mini-magnetic-power-bank"
   ],
-  "engraved-celebration-bracelet": [
-   "personalised-soy-candle",
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "canvas-event-tote",
-   "pressed-bloom-keepsake-frame"
+  "magnetic-power-bank-black": [
+   "folding-phone-holder-grey",
+   "wireless-car-charger-holder",
+   "mini-magnetic-power-bank"
   ],
-  "pressed-bloom-keepsake-frame": [
-   "personalised-soy-candle",
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "canvas-event-tote",
-   "engraved-celebration-bracelet"
+  "portable-spot-cleaner": [
+   "handheld-steam-iron-purple",
+   "handheld-steam-iron-cream",
+   "volcano-aroma-diffuser-wood",
+   "smart-aroma-diffuser-white",
+   "vacuum-flask-bottle",
+   "electric-kettle-2-5-l-red",
+   "window-glass-cleaner-grey",
+   "lint-remover"
+  ],
+  "electric-kettle-2-5-l-red": [
+   "handheld-steam-iron-purple",
+   "handheld-steam-iron-cream",
+   "volcano-aroma-diffuser-wood",
+   "smart-aroma-diffuser-white",
+   "vacuum-flask-bottle",
+   "portable-spot-cleaner",
+   "window-glass-cleaner-grey",
+   "lint-remover"
+  ],
+  "window-glass-cleaner-grey": [
+   "handheld-steam-iron-purple",
+   "handheld-steam-iron-cream",
+   "volcano-aroma-diffuser-wood",
+   "smart-aroma-diffuser-white",
+   "vacuum-flask-bottle",
+   "portable-spot-cleaner",
+   "electric-kettle-2-5-l-red",
+   "lint-remover"
+  ],
+  "wireless-car-charger-holder": [
+   "folding-phone-holder-grey",
+   "magnetic-power-bank-black",
+   "mini-magnetic-power-bank"
+  ],
+  "mini-magnetic-power-bank": [
+   "folding-phone-holder-grey",
+   "magnetic-power-bank-black",
+   "wireless-car-charger-holder"
+  ],
+  "lint-remover": [
+   "handheld-steam-iron-purple",
+   "handheld-steam-iron-cream",
+   "volcano-aroma-diffuser-wood",
+   "smart-aroma-diffuser-white",
+   "vacuum-flask-bottle",
+   "portable-spot-cleaner",
+   "electric-kettle-2-5-l-red",
+   "window-glass-cleaner-grey"
+  ],
+  "diamond-bling-bottle": [
+   "diamond-mini-fan",
+   "handheld-gimbal-pocket-camera"
+  ],
+  "diamond-mini-fan": [
+   "diamond-bling-bottle",
+   "handheld-gimbal-pocket-camera"
+  ],
+  "handheld-gimbal-pocket-camera": [
+   "diamond-bling-bottle",
+   "diamond-mini-fan"
+  ],
+  "kids-cartoon-backpack": [
+   "kids-sunglasses"
+  ],
+  "kids-sunglasses": [
+   "kids-cartoon-backpack"
   ]
  },
  "reviews": {
-  "personalised-soy-candle": [],
-  "monogrammed-ring-dish": [],
-  "leather-travel-pouch": [],
-  "the-signature-keepsake-box": [],
-  "initial-pendant-necklace": [],
-  "hand-thrown-keepsake-cups": [],
-  "the-botanical-ritual-box": [],
-  "artisan-chocolate-favour-box": [],
-  "linen-notebook-pen-set": [],
-  "canvas-event-tote": [],
-  "engraved-celebration-bracelet": [],
-  "pressed-bloom-keepsake-frame": []
+  "portable-speaker-3-inch": [],
+  "mini-cylinder-speaker": [],
+  "pocket-speaker-with-strap": [],
+  "tube-speaker-with-strap": [],
+  "handheld-steam-iron-purple": [],
+  "handheld-steam-iron-cream": [],
+  "volcano-aroma-diffuser-wood": [],
+  "smart-aroma-diffuser-white": [],
+  "vacuum-flask-bottle": [],
+  "folding-phone-holder-grey": [],
+  "magnetic-power-bank-black": [],
+  "portable-spot-cleaner": [],
+  "electric-kettle-2-5-l-red": [],
+  "window-glass-cleaner-grey": [],
+  "wireless-car-charger-holder": [],
+  "mini-magnetic-power-bank": [],
+  "lint-remover": [],
+  "diamond-bling-bottle": [],
+  "diamond-mini-fan": [],
+  "handheld-gimbal-pocket-camera": [],
+  "kids-cartoon-backpack": [],
+  "kids-sunglasses": []
  },
  "sortOrder": {
   "featured": [
-   "personalised-soy-candle",
-   "monogrammed-ring-dish",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "hand-thrown-keepsake-cups",
-   "the-botanical-ritual-box",
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "canvas-event-tote",
-   "engraved-celebration-bracelet",
-   "pressed-bloom-keepsake-frame"
+   "portable-speaker-3-inch",
+   "tube-speaker-with-strap",
+   "handheld-steam-iron-purple",
+   "volcano-aroma-diffuser-wood",
+   "magnetic-power-bank-black",
+   "portable-spot-cleaner",
+   "electric-kettle-2-5-l-red",
+   "wireless-car-charger-holder",
+   "diamond-bling-bottle",
+   "handheld-gimbal-pocket-camera",
+   "mini-cylinder-speaker",
+   "pocket-speaker-with-strap",
+   "handheld-steam-iron-cream",
+   "smart-aroma-diffuser-white",
+   "vacuum-flask-bottle",
+   "folding-phone-holder-grey",
+   "window-glass-cleaner-grey",
+   "mini-magnetic-power-bank",
+   "lint-remover",
+   "diamond-mini-fan",
+   "kids-cartoon-backpack",
+   "kids-sunglasses"
   ],
   "popular": [
-   "personalised-soy-candle",
-   "artisan-chocolate-favour-box",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "hand-thrown-keepsake-cups",
-   "canvas-event-tote",
-   "engraved-celebration-bracelet",
-   "the-botanical-ritual-box",
-   "pressed-bloom-keepsake-frame"
+   "portable-speaker-3-inch",
+   "mini-cylinder-speaker",
+   "pocket-speaker-with-strap",
+   "tube-speaker-with-strap",
+   "handheld-steam-iron-purple",
+   "handheld-steam-iron-cream",
+   "volcano-aroma-diffuser-wood",
+   "smart-aroma-diffuser-white",
+   "vacuum-flask-bottle",
+   "folding-phone-holder-grey",
+   "magnetic-power-bank-black",
+   "portable-spot-cleaner",
+   "electric-kettle-2-5-l-red",
+   "window-glass-cleaner-grey",
+   "wireless-car-charger-holder",
+   "mini-magnetic-power-bank",
+   "lint-remover",
+   "diamond-bling-bottle",
+   "diamond-mini-fan",
+   "handheld-gimbal-pocket-camera",
+   "kids-cartoon-backpack",
+   "kids-sunglasses"
   ],
   "newest": [
-   "pressed-bloom-keepsake-frame",
-   "the-botanical-ritual-box",
-   "artisan-chocolate-favour-box",
-   "canvas-event-tote",
-   "linen-notebook-pen-set",
-   "leather-travel-pouch",
-   "engraved-celebration-bracelet",
-   "initial-pendant-necklace",
-   "hand-thrown-keepsake-cups",
-   "personalised-soy-candle",
-   "monogrammed-ring-dish",
-   "the-signature-keepsake-box"
+   "kids-sunglasses",
+   "kids-cartoon-backpack",
+   "handheld-gimbal-pocket-camera",
+   "diamond-mini-fan",
+   "diamond-bling-bottle",
+   "lint-remover",
+   "mini-magnetic-power-bank",
+   "wireless-car-charger-holder",
+   "window-glass-cleaner-grey",
+   "electric-kettle-2-5-l-red",
+   "portable-spot-cleaner",
+   "magnetic-power-bank-black",
+   "folding-phone-holder-grey",
+   "vacuum-flask-bottle",
+   "smart-aroma-diffuser-white",
+   "volcano-aroma-diffuser-wood",
+   "handheld-steam-iron-cream",
+   "handheld-steam-iron-purple",
+   "tube-speaker-with-strap",
+   "pocket-speaker-with-strap",
+   "mini-cylinder-speaker",
+   "portable-speaker-3-inch"
   ],
   "price-asc": [
-   "canvas-event-tote",
-   "artisan-chocolate-favour-box",
-   "personalised-soy-candle",
-   "monogrammed-ring-dish",
-   "linen-notebook-pen-set",
-   "hand-thrown-keepsake-cups",
-   "engraved-celebration-bracelet",
-   "leather-travel-pouch",
-   "the-signature-keepsake-box",
-   "initial-pendant-necklace",
-   "the-botanical-ritual-box",
-   "pressed-bloom-keepsake-frame"
+   "kids-sunglasses",
+   "lint-remover",
+   "vacuum-flask-bottle",
+   "folding-phone-holder-grey",
+   "volcano-aroma-diffuser-wood",
+   "mini-magnetic-power-bank",
+   "mini-cylinder-speaker",
+   "pocket-speaker-with-strap",
+   "diamond-mini-fan",
+   "kids-cartoon-backpack",
+   "diamond-bling-bottle",
+   "wireless-car-charger-holder",
+   "tube-speaker-with-strap",
+   "portable-speaker-3-inch",
+   "handheld-steam-iron-cream",
+   "magnetic-power-bank-black",
+   "handheld-steam-iron-purple",
+   "electric-kettle-2-5-l-red",
+   "smart-aroma-diffuser-white",
+   "handheld-gimbal-pocket-camera",
+   "window-glass-cleaner-grey",
+   "portable-spot-cleaner"
   ],
   "price-desc": [
-   "pressed-bloom-keepsake-frame",
-   "the-botanical-ritual-box",
-   "initial-pendant-necklace",
-   "the-signature-keepsake-box",
-   "leather-travel-pouch",
-   "engraved-celebration-bracelet",
-   "hand-thrown-keepsake-cups",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "personalised-soy-candle",
-   "artisan-chocolate-favour-box",
-   "canvas-event-tote"
+   "portable-spot-cleaner",
+   "window-glass-cleaner-grey",
+   "handheld-gimbal-pocket-camera",
+   "smart-aroma-diffuser-white",
+   "electric-kettle-2-5-l-red",
+   "handheld-steam-iron-purple",
+   "magnetic-power-bank-black",
+   "handheld-steam-iron-cream",
+   "portable-speaker-3-inch",
+   "tube-speaker-with-strap",
+   "wireless-car-charger-holder",
+   "diamond-bling-bottle",
+   "diamond-mini-fan",
+   "kids-cartoon-backpack",
+   "pocket-speaker-with-strap",
+   "mini-cylinder-speaker",
+   "volcano-aroma-diffuser-wood",
+   "mini-magnetic-power-bank",
+   "folding-phone-holder-grey",
+   "vacuum-flask-bottle",
+   "lint-remover",
+   "kids-sunglasses"
   ],
   "name": [
-   "artisan-chocolate-favour-box",
-   "canvas-event-tote",
-   "engraved-celebration-bracelet",
-   "hand-thrown-keepsake-cups",
-   "initial-pendant-necklace",
-   "leather-travel-pouch",
-   "linen-notebook-pen-set",
-   "monogrammed-ring-dish",
-   "personalised-soy-candle",
-   "pressed-bloom-keepsake-frame",
-   "the-botanical-ritual-box",
-   "the-signature-keepsake-box"
+   "diamond-bling-bottle",
+   "diamond-mini-fan",
+   "electric-kettle-2-5-l-red",
+   "folding-phone-holder-grey",
+   "handheld-gimbal-pocket-camera",
+   "handheld-steam-iron-cream",
+   "handheld-steam-iron-purple",
+   "kids-cartoon-backpack",
+   "kids-sunglasses",
+   "lint-remover",
+   "magnetic-power-bank-black",
+   "mini-cylinder-speaker",
+   "mini-magnetic-power-bank",
+   "pocket-speaker-with-strap",
+   "portable-speaker-3-inch",
+   "portable-spot-cleaner",
+   "smart-aroma-diffuser-white",
+   "tube-speaker-with-strap",
+   "vacuum-flask-bottle",
+   "volcano-aroma-diffuser-wood",
+   "window-glass-cleaner-grey",
+   "wireless-car-charger-holder"
   ]
  },
  "content": {
@@ -1605,49 +1747,49 @@
      "title": "Weddings",
      "slug": "weddings",
      "image": null,
-     "category": "wedding-souvenirs"
+     "category": "home-kitchen"
     },
     {
      "title": "Birthdays",
      "slug": "birthdays",
      "image": null,
-     "category": "birthday-gifts"
+     "category": "gadgets-lifestyle"
     },
     {
      "title": "Anniversaries",
      "slug": "anniversaries",
      "image": null,
-     "category": "personalised-gifts"
+     "category": "home-kitchen"
     },
     {
      "title": "Baby Showers",
      "slug": "baby-showers",
      "image": null,
-     "category": "personalised-gifts"
+     "category": "kids"
     },
     {
-     "title": "Christenings & Religious Celebrations",
+     "title": "Christenings & Celebrations",
      "slug": "christenings",
      "image": null,
-     "category": "personalised-gifts"
+     "category": "kids"
     },
     {
      "title": "Graduations",
      "slug": "graduations",
      "image": null,
-     "category": "personalised-gifts"
+     "category": "gadgets-lifestyle"
     },
     {
      "title": "Corporate Events",
      "slug": "corporate-events",
      "image": null,
-     "category": "corporate-gifts"
+     "category": "phone-car"
     },
     {
      "title": "Special Celebrations",
      "slug": "celebrations",
      "image": null,
-     "category": "gift-boxes"
+     "category": "audio"
     }
    ]
   },

@@ -8,11 +8,11 @@ import { EmptyState, ErrorState, Seo, Spinner } from '../components/ui';
 
 const COLLECTIONS = [
   ['all', 'All Products'],
-  ['wedding-souvenirs', 'Wedding Souvenirs'],
-  ['birthday-gifts', 'Birthday Gifts'],
-  ['personalised-gifts', 'Personalised Gifts'],
-  ['corporate-gifts', 'Corporate Gifts'],
-  ['gift-boxes', 'Gift Boxes'],
+  ['audio', 'Audio'],
+  ['home-kitchen', 'Home & Kitchen'],
+  ['phone-car', 'Phone & Car Accessories'],
+  ['gadgets-lifestyle', 'Gadgets & Lifestyle'],
+  ['kids', 'Kids'],
   ['new-arrivals', 'New Arrivals'],
   ['bestsellers', 'Bestsellers'],
 ];

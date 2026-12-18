@@ -26,16 +26,16 @@ export default function ProductCard({ product, eager }) {
     <article className="group flex flex-col">
       <div className="relative">
         <Link to={`/product/${product.slug}`} className="block" aria-label={product.name}>
-          <Img src={imgSrc} alt={product.imageAlt} fallback={fallback} eager={eager} className="aspect-[4/5]"
+          <Img src={imgSrc} alt={product.imageAlt} fallback={fallback} eager={eager} className="aspect-square bg-white"
             imgClassName="transition-transform duration-[1400ms] ease-silk group-hover:scale-[1.04]" />
         </Link>
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
-          {!product.inStock && <span className="bg-ivory/90 px-2.5 py-1 text-[9.5px] uppercase tracking-wide2">Sold out</span>}
-          {product.newArrival && product.inStock && <span className="bg-ivory/90 px-2.5 py-1 text-[9.5px] uppercase tracking-wide2">New</span>}
-          {product.bestseller && product.inStock && <span className="bg-espresso/85 px-2.5 py-1 text-[9.5px] uppercase tracking-wide2 text-ivory">Signature</span>}
+          {!product.inStock && <span className="bg-ink px-2 py-1 font-mono text-[9.5px] uppercase tracking-wide text-white">Sold out</span>}
+          {product.newArrival && product.inStock && <span className="border border-ink/15 bg-white/90 px-2 py-1 font-mono text-[9.5px] uppercase tracking-wide">New</span>}
+          {product.bestseller && product.inStock && <span className="bg-gold px-2 py-1 font-mono text-[9.5px] uppercase tracking-wide text-white">Bestseller</span>}
         </div>
         <button onClick={() => toggleWishlist(product.id)} aria-pressed={saved} aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-ivory/85 text-espresso backdrop-blur transition hover:bg-ivory">
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-white/90 text-ink backdrop-blur transition hover:bg-ink hover:text-white">
           <Heart size={15} strokeWidth={1.5} className={saved ? 'fill-gold text-gold' : ''} />
         </button>
         <div className="absolute inset-x-3 bottom-3 grid translate-y-2 grid-cols-[1fr_auto] gap-2 opacity-0 transition duration-500 ease-silk group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 max-lg:translate-y-0 max-lg:opacity-100">
@@ -49,11 +49,11 @@ export default function ProductCard({ product, eager }) {
           <button onClick={() => setQuick(true)} className="btn-light !min-h-[40px] !px-3" aria-label={`Quick view ${product.name}`}><Eye size={15} strokeWidth={1.5} /></button>
         </div>
       </div>
-      <div className="mt-4 flex flex-1 flex-col">
-        <Link to={`/product/${product.slug}`} className="font-display text-[1.35rem] leading-tight transition-colors hover:text-gold-deep">{product.name}</Link>
+      <div className="mt-4 flex flex-1 flex-col border-t border-espresso/15 pt-3">
+        <Link to={`/product/${product.slug}`} className="font-display text-[1.05rem] font-semibold uppercase leading-tight tracking-tight transition-colors hover:text-gold">{product.name}</Link>
         {product.shortDescription && <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-espresso-muted">{product.shortDescription}</p>}
         <div className="mt-2 flex items-center gap-3 text-sm">
-          <span className="tabular-nums">{money(product.price)}</span>
+          <span className="font-mono tabular-nums">{money(product.price)}</span>
           {product.compareAtPrice && Number(product.compareAtPrice) > Number(product.price) && (
             <span className="text-espresso-muted line-through">{money(product.compareAtPrice)}</span>
           )}
